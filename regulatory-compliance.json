@@ -1,0 +1,222 @@
+{
+  "regulatory": {
+    "company": "Monzo",
+    "country": "GB",
+    "industry": "general",
+    "primary_regulator": null,
+    "secondary_regulators": [],
+    "asa": {
+      "name": "Advertising Standards Authority (ASA)",
+      "note": "ASA rules apply to ALL UK advertising regardless of industry"
+    },
+    "total_rules": 5,
+    "mandatory_rules": [
+      {
+        "rule": "Ads must not mislead",
+        "detail": "CAP Code 3.1 — Ads must not materially mislead or be likely to do so by inaccuracy, ambiguity, exaggeration, omission, or otherwise.",
+        "severity": "mandatory",
+        "source": "Advertising Standards Authority (ASA)",
+        "regulator_id": "asa"
+      },
+      {
+        "rule": "Ads must not harm",
+        "detail": "CAP Code 4.1 — Ads must not cause serious or widespread offence.",
+        "severity": "mandatory",
+        "source": "Advertising Standards Authority (ASA)",
+        "regulator_id": "asa"
+      },
+      {
+        "rule": "Evidence for claims",
+        "detail": "CAP Code 3.7 — Before distributing an ad, marketers must hold documentary evidence to prove claims.",
+        "severity": "mandatory",
+        "source": "Advertising Standards Authority (ASA)",
+        "regulator_id": "asa"
+      }
+    ],
+    "high_priority_rules": [
+      {
+        "rule": "Testimonials must be genuine",
+        "detail": "CAP Code 3.45 — Testimonials must relate to the product advertised and be genuine.",
+        "severity": "high",
+        "source": "Advertising Standards Authority (ASA)",
+        "regulator_id": "asa"
+      },
+      {
+        "rule": "Price claims must be clear",
+        "detail": "If showing prices or savings, must include all mandatory costs. \"From\" prices must be achievable.",
+        "severity": "high",
+        "source": "Advertising Standards Authority (ASA)",
+        "regulator_id": "asa"
+      }
+    ],
+    "all_rules": [
+      {
+        "rule": "Ads must not mislead",
+        "detail": "CAP Code 3.1 — Ads must not materially mislead or be likely to do so by inaccuracy, ambiguity, exaggeration, omission, or otherwise.",
+        "severity": "mandatory",
+        "source": "Advertising Standards Authority (ASA)",
+        "regulator_id": "asa"
+      },
+      {
+        "rule": "Ads must not harm",
+        "detail": "CAP Code 4.1 — Ads must not cause serious or widespread offence.",
+        "severity": "mandatory",
+        "source": "Advertising Standards Authority (ASA)",
+        "regulator_id": "asa"
+      },
+      {
+        "rule": "Evidence for claims",
+        "detail": "CAP Code 3.7 — Before distributing an ad, marketers must hold documentary evidence to prove claims.",
+        "severity": "mandatory",
+        "source": "Advertising Standards Authority (ASA)",
+        "regulator_id": "asa"
+      },
+      {
+        "rule": "Testimonials must be genuine",
+        "detail": "CAP Code 3.45 — Testimonials must relate to the product advertised and be genuine.",
+        "severity": "high",
+        "source": "Advertising Standards Authority (ASA)",
+        "regulator_id": "asa"
+      },
+      {
+        "rule": "Price claims must be clear",
+        "detail": "If showing prices or savings, must include all mandatory costs. \"From\" prices must be achievable.",
+        "severity": "high",
+        "source": "Advertising Standards Authority (ASA)",
+        "regulator_id": "asa"
+      }
+    ],
+    "compliance_checklist": [
+      "[Advertising Standards Authority (ASA)] Ads must not mislead: CAP Code 3.1 — Ads must not materially mislead or be likely to do so by inaccuracy, ambiguity, exaggeration, omission, or otherwise.",
+      "[Advertising Standards Authority (ASA)] Ads must not harm: CAP Code 4.1 — Ads must not cause serious or widespread offence.",
+      "[Advertising Standards Authority (ASA)] Evidence for claims: CAP Code 3.7 — Before distributing an ad, marketers must hold documentary evidence to prove claims."
+    ]
+  },
+  "ad_checks": [
+    {
+      "ad_index": 1,
+      "platform": "meta-library",
+      "copy_preview": "​",
+      "flags": [],
+      "compliant": true
+    },
+    {
+      "ad_index": 2,
+      "platform": "meta-library",
+      "copy_preview": "",
+      "flags": [],
+      "compliant": true
+    },
+    {
+      "ad_index": 3,
+      "platform": "meta-library",
+      "copy_preview": "0:00 / 0:12",
+      "flags": [],
+      "compliant": true
+    },
+    {
+      "ad_index": 4,
+      "platform": "meta-library",
+      "copy_preview": "0:00 / 0:06",
+      "flags": [],
+      "compliant": true
+    },
+    {
+      "ad_index": 5,
+      "platform": "meta-library",
+      "copy_preview": "0:00 / 0:10",
+      "flags": [],
+      "compliant": true
+    },
+    {
+      "ad_index": 6,
+      "platform": "meta-library",
+      "copy_preview": "Over 80% of Monzo Business applications are accepted the same day. Ts&Cs apply. MONZO.COM/BUSINESS A",
+      "flags": [],
+      "compliant": true
+    },
+    {
+      "ad_index": 7,
+      "platform": "meta-library",
+      "copy_preview": "Switch to Monzo Business and join the 800,000 other UK businesses already banking with us. Ts&Cs app",
+      "flags": [],
+      "compliant": true
+    },
+    {
+      "ad_index": 8,
+      "platform": "meta-library",
+      "copy_preview": "18+, Eligibility criteria applies. You’ll need a Monzo current account to apply for Flex. UK Residen",
+      "flags": [],
+      "compliant": true
+    },
+    {
+      "ad_index": 9,
+      "platform": "meta-library",
+      "copy_preview": "Kids get their own neon card. Ages 6–15. Parent/guardian account needed. Ts&Cs apply. Kids can now M",
+      "flags": [],
+      "compliant": true
+    },
+    {
+      "ad_index": 10,
+      "platform": "meta-library",
+      "copy_preview": "Over 80% of Monzo Business applications are accepted the same day. Ts&Cs apply. MONZO.COM/BUSINESS A",
+      "flags": [],
+      "compliant": true
+    },
+    {
+      "ad_index": 11,
+      "platform": "meta-library",
+      "copy_preview": "Identify your B2B website visitors even when they work remotely Generate more leads from your own we",
+      "flags": [],
+      "compliant": true
+    },
+    {
+      "ad_index": 12,
+      "platform": "meta-library",
+      "copy_preview": "Automate tax saving and export transactions in minutes with tax pots. Ts&Cs apply. MONZO.COM/BUSINES",
+      "flags": [],
+      "compliant": true
+    },
+    {
+      "ad_index": 13,
+      "platform": "meta-library",
+      "copy_preview": "Free, HMRC-recognised software built into Monzo Business as standard. Ts&Cs apply. MONZO.COM/BUSINES",
+      "flags": [],
+      "compliant": true
+    },
+    {
+      "ad_index": 14,
+      "platform": "meta-library",
+      "copy_preview": "14 million people bank with Monzo – and we have room for you too! Get your own hot coral card to sta",
+      "flags": [],
+      "compliant": true
+    },
+    {
+      "ad_index": 15,
+      "platform": "meta-library",
+      "copy_preview": "14 million people bank with Monzo – and we have room for you too! Get your own hot coral card to sta",
+      "flags": [],
+      "compliant": true
+    },
+    {
+      "ad_index": 16,
+      "platform": "meta-library",
+      "copy_preview": "14 million people trust Monzo with their banking. UK residents, Ts&Cs apply. Monzo, your new favouri",
+      "flags": [],
+      "compliant": true
+    },
+    {
+      "ad_index": 17,
+      "platform": "meta-library",
+      "copy_preview": "Spend abroad with no fees. We pass Mastercard’s exchange rate directly onto you, without sneaky fees",
+      "flags": [],
+      "compliant": true
+    }
+  ],
+  "summary": {
+    "total_ads_checked": 17,
+    "mandatory_violations": null,
+    "high_priority_flags": null,
+    "fully_compliant": 17
+  }
+}

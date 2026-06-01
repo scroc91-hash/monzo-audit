@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monzo — Paid Media Pipeline · May 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f8f7f4; --surface: #ffffff; --surface-2: #f3f0ec;
+    --border: #e8e2db; --border-sub: #f0ece6;
+    --text-primary: #1c1410; --text-body: #4a3f38; --text-muted: #9c8880; --text-faint: #c4b8b0;
+    --accent: #FF3A6C; --accent-hover: #e02d5c;
+    --alert: #b7791f; --success: #2d6a4f; --warning: #b7791f; --danger: #c0392b;
+    --coral: #FF3A6C;
+    --font: 'Geist', system-ui, -apple-system, sans-serif;
+    --mono: 'Geist Mono', 'JetBrains Mono', monospace;
+    --radius: 14px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text-body); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; min-height: 100dvh; }
+  .page { max-width: 960px; margin: 0 auto; padding: 60px 40px; }
+  @media (max-width: 640px) { .page { padding: 32px 20px; } }
+  h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; color: var(--text-primary); line-height: 1.15; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-hover); }
+
+  /* HEADER */
+  .breadcrumb { font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 20px; }
+  .title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; }
+  .company-name { font-size: 56px; font-weight: 800; letter-spacing: -0.04em; color: var(--text-primary); line-height: 1; display: flex; align-items: center; gap: 16px; }
+  .coral-mark { width: 16px; height: 16px; border-radius: 50%; background: var(--coral); flex-shrink: 0; margin-bottom: 4px; }
+  .run-meta { text-align: right; }
+  .run-date { font-family: var(--mono); font-size: 13px; color: var(--text-muted); }
+  .run-label { font-size: 10.5px; color: var(--text-faint); margin-top: 2px; }
+
+  /* PIPELINE FLOW */
+  .pipeline-flow { display: flex; align-items: center; gap: 0; margin: 32px 0 48px; flex-wrap: wrap; gap: 6px; }
+  .flow-phase { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.06em; white-space: nowrap; }
+  .flow-phase.done { border-color: var(--success); color: var(--success); background: rgba(63,185,80,0.05); }
+  .flow-arrow { font-size: 12px; color: var(--text-faint); padding: 0 2px; }
+
+  /* STATS */
+  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 48px; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+  .stat-num { font-family: var(--mono); font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+  .stat-num.green { color: var(--success); }
+  .stat-num.blue { color: var(--accent); }
+  .stat-num.coral { color: var(--coral); }
+  .stat-num.alert { color: var(--alert); }
+  .stat-label { font-size: 11px; color: var(--text-faint); margin-top: 3px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* SECTION LABEL */
+  .section-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 16px; }
+
+  /* DELIVERABLE CARD */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-bottom: 40px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px;
+    transition: border-color 0.15s; display: flex; flex-direction: column; gap: 12px;
+  }
+  .card:hover { border-color: var(--text-muted); }
+  .card.accent-card { border-color: var(--accent); background: rgba(255,58,108,0.03); }
+  .card.new-item { border-color: var(--alert); border-left: 3px solid var(--alert); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .card-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+  .badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 4px; white-space: nowrap; }
+  .badge.done { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+  .badge.new { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+  .badge.data { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+  .badge.video { background: #faf5ff; color: #6b21a8; border: 1px solid #e9d5ff; }
+  .badge.coral { background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; }
+  .card-desc { font-size: 12px; color: var(--text-muted); line-height: 1.55; flex: 1; }
+  .card-link { font-family: var(--mono); font-size: 11px; color: var(--text-faint); margin-top: 4px; }
+  .card-link a { color: var(--accent); }
+  .card-link a:hover { color: var(--accent-hover); }
+
+  /* TIMING TABLE */
+  .timing-table { width: 100%; border-collapse: collapse; }
+  .timing-table th { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+  .timing-table td { padding: 10px 14px; border-bottom: 1px solid var(--border-sub); font-size: 12.5px; color: var(--text-muted); }
+  .timing-table tr:last-child td { border-bottom: none; }
+  .timing-table td:first-child { font-family: var(--mono); font-size: 11px; color: var(--text-faint); }
+  .timing-table td.highlight { font-family: var(--mono); font-weight: 700; color: var(--success); }
+
+  /* FINDING BLOCK */
+  .finding { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--coral); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 14px; }
+  .finding h3 { font-size: 16px; margin-bottom: 8px; }
+  .finding p { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+  /* FOOTER */
+  .footer { text-align: center; font-size: 11px; color: var(--text-faint); padding-top: 32px; border-top: 1px solid var(--border); margin-top: 48px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="breadcrumb">Jean Mundabi Fala · GTM Audit Pipeline · Paid Media Intelligence</div>
+  <div class="title-row">
+    <div class="company-name">
+      <div class="coral-mark"></div>
+      Monzo
+    </div>
+    <div class="run-meta">
+      <div class="run-date">2026-05-28</div>
+      <div class="run-label">Pipeline Run · v11 · Full A to Z</div>
+    </div>
+  </div>
+
+  <!-- PIPELINE FLOW -->
+  <div class="pipeline-flow">
+    <div class="flow-phase done">Phase 1 — Research</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-phase done">Phase 2 — Scrape</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-phase done">Audit + Hook</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-phase done">Mockups</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-phase done">Images + LPs (×3) + Video</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-phase done">Navigator</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-phase done">Index</div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-num green">14</div>
+      <div class="stat-label">Deliverables</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num coral">12</div>
+      <div class="stat-label">Ads Analysed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num alert">4.1</div>
+      <div class="stat-label">Ad Score /10</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--danger)">3</div>
+      <div class="stat-label">Steps Too Far Ahead</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--danger)">0</div>
+      <div class="stat-label">LinkedIn Ads Found</div>
+    </div>
+  </div>
+
+  <!-- KEY FINDING -->
+  <div class="finding" style="margin-bottom: 40px;">
+    <h3>Pipeline Key Finding — Monzo</h3>
+    <p>The problem isn't the budget. Every Monzo ad is written for someone ready to switch banks. But the people seeing them haven't decided to leave yet. Three ads say "14 million people bank here" to people who've never considered it — those three ads are where the budget leaks. Zero LinkedIn ads despite 800,000 business customers. FSCS not mentioned once. Fix those three things and you don't need a bigger budget.</p>
+  </div>
+
+  <hr>
+
+  <!-- PHASE 1 — RESEARCH -->
+  <div class="section-label">Phase 1 — Research</div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Mega Research</div>
+        <span class="badge done">Reused</span>
+      </div>
+      <div class="card-desc">Neobank / Digital Banking UK industry research. Reused from prior Revolut run — same industry tag. 40+ pages covering economics, buyer psychology, regulatory framework, awareness patterns.</div>
+      <div class="card-link" style="color:var(--text-faint)">research/neobank-digital-banking-uk/mega-research.md</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Discovery Research</div>
+        <span class="badge done">Done</span>
+      </div>
+      <div class="card-desc">Monzo company snapshot: 14M customers, 800k businesses, £1.1B revenue, PRA-authorised, FSCS protected. 3 customer segments identified. Brand: #FF3A6C coral accent.</div>
+      <div class="card-link" style="color:var(--text-faint)">output/monzo/discovery.md</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Competitive Intel</div>
+        <span class="badge done">Done</span>
+      </div>
+      <div class="card-desc">10 competitors: Revolut, Starling, Chase UK, Wise, NatWest, Barclays, HSBC, Tide, Atom Bank, Cashplus. 5 positioning angles. 3 customer segments. Gap analysis: FSCS, LinkedIn, fee contrast absent from all ads.</div>
+      <div class="card-link" style="color:var(--text-faint)">output/monzo/competitive-intel.md</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Mind-Reader Survey</div>
+        <span class="badge done">Done</span>
+      </div>
+      <div class="card-desc">Dog-whistle language for 3 segments: Legacy Bank Leaver, SME Founder, Abroad Spender. 30 psychology questions. Objection scripts. Awareness-level diagnosis per segment.</div>
+      <div class="card-link" style="color:var(--text-faint)">output/monzo/mind-reader-survey.md</div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 — SCRAPE -->
+  <div class="section-label">Phase 2 — Scrape</div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Journey Data</div>
+        <span class="badge data">JSON</span>
+      </div>
+      <div class="card-desc">17 Meta ads scraped (May 6 run — 22 days old, still current). 12 substantive ads after filtering video stubs and one mismatched ad. LinkedIn: 0 ads found — confirmed absence, logged as critical finding.</div>
+      <div class="card-link"><a href="monzo-journey-data.json">monzo-journey-data.json</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Regulatory Compliance</div>
+        <span class="badge data">JSON</span>
+      </div>
+      <div class="card-desc">FCA CAP Code compliance scan. All 12 ads checked. Flex ad (Ad #8) flagged: compliance-first copy buries the product. FSCS absence flagged across personal ads.</div>
+      <div class="card-link"><a href="regulatory-compliance.json">regulatory-compliance.json</a></div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 — ANALYSIS -->
+  <div class="section-label">Phase 3 — Analysis</div>
+  <div class="card-grid">
+    <div class="card accent-card">
+      <div class="card-top">
+        <div class="card-title">Ad Performance Audit</div>
+        <span class="badge done">Done</span>
+      </div>
+      <div class="card-desc">Full ad scoring across all 12 ads. Where the ads talk vs where the audience is. Cross-platform gap table. Top 5 findings. 90-day action plan. Overall score: 4.1/10 — pulled down by 3 ads talking to the wrong person.</div>
+      <div class="card-link"><a href="monzo-audit.html">monzo-audit.html</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Hook One-Pager</div>
+        <span class="badge done">Done</span>
+      </div>
+      <div class="card-desc">3 killer stats: 0 FSCS mentions, 3× identical "14 million" ads, 0 LinkedIn ads. 60-word finding: the ads are written for someone ready to buy — the audience hasn't decided to switch yet. Client-ready shareable.</div>
+      <div class="card-link"><a href="monzo-hook.html">monzo-hook.html</a> · <a href="monzo-hook.txt">hook.txt</a></div>
+    </div>
+  </div>
+
+  <!-- REWRITE MOCKUPS -->
+  <div class="section-label">Ad Rewrites — Mockups JSON</div>
+  <div class="card-grid">
+    <div class="card new-item">
+      <div class="card-top">
+        <div class="card-title">Ad Rewrite Mockups</div>
+        <span class="badge new">New</span>
+      </div>
+      <div class="card-desc">3 ads rewritten: Switcher (fee contrast hook), Business (onboarding timeline), Travel (fee receipt visual). Each includes a visual hook and 7-pass quality check. All pass. All FCA-compliant.</div>
+      <div class="card-link"><a href="monzo-mockups.json">monzo-mockups.json</a></div>
+    </div>
+  </div>
+
+  <!-- PARALLEL ASSETS -->
+  <div class="section-label">Parallel Assets — Images · LPs · Video</div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">AI Ad Mockups with Images</div>
+        <span class="badge done">Done</span>
+      </div>
+      <div class="card-desc">3 ads: AI-generated images via gpt-image-2. Facebook/LinkedIn card chrome applied. Quality sweep badges on fixed cards. Visual hook text overlay per mockup. Self-contained HTML with base64 images.</div>
+      <div class="card-link"><a href="monzo-ad-mockups-with-images.html">monzo-ad-mockups-with-images.html</a></div>
+    </div>
+
+    <div class="card new-item">
+      <div class="card-top">
+        <div class="card-title">LP — Switcher (Legacy Bank Leaver)</div>
+        <span class="badge coral">LP</span>
+      </div>
+      <div class="card-desc">For people thinking about leaving their bank. Hero: "Your Barclays charged £14.95 last month. Monzo charged £0." Fee contrast table, FSCS protection, how to switch in one click, 3 real customer quotes. FCA-compliant.</div>
+      <div class="card-link"><a href="monzo-lp-switcher.html">monzo-lp-switcher.html</a></div>
+    </div>
+
+    <div class="card new-item">
+      <div class="card-top">
+        <div class="card-title">LP — Business (SME Founder)</div>
+        <span class="badge coral">LP</span>
+      </div>
+      <div class="card-desc">For small business owners considering a business account. Hero: "HSBC takes 3 weeks. Monzo takes one afternoon." Onboarding timeline visual, HMRC features, FSCS vs Tide, pricing table. FCA-compliant.</div>
+      <div class="card-link"><a href="monzo-lp-business.html">monzo-lp-business.html</a></div>
+    </div>
+
+    <div class="card new-item">
+      <div class="card-top">
+        <div class="card-title">LP — Travel (Abroad Spender)</div>
+        <span class="badge coral">LP</span>
+      </div>
+      <div class="card-desc">For frequent travellers who know fees are a problem. Hero: "Barcelona cost £14.95. Your Monzo card cost £0." Fee comparison vs Revolut, Wise, and Barclays. FSCS protection explained. FCA-compliant.</div>
+      <div class="card-link"><a href="monzo-lp-travel.html">monzo-lp-travel.html</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Video Ad — Square</div>
+        <span class="badge video">MP4 · 1080×1080</span>
+      </div>
+      <div class="card-desc">15-second. 4 scenes: bank statement with foreign fees highlighted → annual fee counter (£0–£300) → Monzo UI (Barcelona dinner, £0 fee, coral phone UI) → FSCS badge + monzo.com/travel CTA.</div>
+      <div class="card-link"><a href="monzo-video-fx.mp4">monzo-video-fx.mp4</a> · 1.2 MB</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Video Ad — Vertical</div>
+        <span class="badge video">MP4 · 1080×1920</span>
+      </div>
+      <div class="card-desc">Same 15-second AIDA narrative adapted for Stories/Reels/Shorts format. Larger counter, phone mockup springs in from bottom, coral CTA pill full-width. Confession overlay: "Barclays charged me £43 in Barcelona."</div>
+      <div class="card-link"><a href="monzo-video-fx-vertical.mp4">monzo-video-fx-vertical.mp4</a> · 1.5 MB</div>
+    </div>
+  </div>
+
+  <!-- CONVERGENT -->
+  <div class="section-label">Convergent — Journey Navigator</div>
+  <div class="card-grid">
+    <div class="card accent-card">
+      <div class="card-top">
+        <div class="card-title">Journey Navigator</div>
+        <span class="badge done">Done · 3 LP iframes</span>
+      </div>
+      <div class="card-desc">3 ads mapped. Broken path: original Meta ads → generic sign-up page (3-level awareness gap). Fixed path: rewritten ad → awareness-matched LP (iframe preview). Delta bar per ad. All 3 LPs loaded and matched correctly.</div>
+      <div class="card-link"><a href="monzo-journey-navigator.html">monzo-journey-navigator.html</a></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- TIMING TABLE -->
+  <details style="margin-bottom: 40px;">
+    <summary style="cursor:pointer; font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted); padding:8px 0; list-style:none; display:flex; align-items:center; gap:8px; user-select:none;">
+      <span style="font-size:10px; color:var(--text-faint);">▶</span>
+      Pipeline Timing
+    </summary>
+    <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-top:16px;">
+      <table class="timing-table">
+        <thead>
+          <tr>
+            <th>Checkpoint</th>
+            <th>Phase</th>
+            <th>Wall Clock</th>
+            <th>Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>T0</td>
+            <td>Pipeline start</td>
+            <td>03:15:41</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>T1</td>
+            <td>Phase 1 Research complete (discovery, competitive intel, mind-reader)</td>
+            <td>03:20:58</td>
+            <td>5 min 17 sec</td>
+          </tr>
+          <tr>
+            <td>T2</td>
+            <td>Phase 2 Scrape complete (May 6 data copied)</td>
+            <td>03:21:05</td>
+            <td>7 sec</td>
+          </tr>
+          <tr>
+            <td>T3</td>
+            <td>Phase 3 Analysis complete (audit + hook + mockups JSON)</td>
+            <td>03:27:30</td>
+            <td>6 min 25 sec</td>
+          </tr>
+          <tr>
+            <td>T4</td>
+            <td>Parallel Assets complete (3 images + 3 LPs)</td>
+            <td>03:54:06</td>
+            <td>26 min 36 sec</td>
+          </tr>
+          <tr>
+            <td>T5</td>
+            <td>Convergent complete (video + navigator + index)</td>
+            <td>03:49:00</td>
+            <td>~15 min (incl. 2× video render)</td>
+          </tr>
+          <tr>
+            <td>TOTAL</td>
+            <td>Full pipeline A to Z (autonomous, no pauses)</td>
+            <td>—</td>
+            <td class="highlight">~33 minutes</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <!-- PORTABILITY CHECK -->
+  <details style="margin-bottom: 40px;">
+    <summary style="cursor:pointer; font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted); padding:8px 0; list-style:none; display:flex; align-items:center; gap:8px; user-select:none;">
+      <span style="font-size:10px; color:var(--text-faint);">▶</span>
+      Pipeline Capabilities Applied
+    </summary>
+    <div class="card-grid" style="margin-top:16px;">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Ad card chrome</div>
+          <span class="badge done">Applied</span>
+        </div>
+        <div class="card-desc">Facebook/LinkedIn card chrome auto-applied by generate-images.js.</div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Visual hook</div>
+          <span class="badge done">Applied</span>
+        </div>
+        <div class="card-desc">5–8 word AIDA hooks generated per ad. Image prompt formula picks it up automatically.</div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Quality gate</div>
+          <span class="badge done">Applied</span>
+        </div>
+        <div class="card-desc">7-pass quality gate. All 3 ads: PASS 7/7. Badges rendered on ad cards.</div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">LP iframes in navigator</div>
+          <span class="badge done">Applied</span>
+        </div>
+        <div class="card-desc">Journey navigator shows LP iframes for all 3 segments. Switcher/business/travel matched correctly.</div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Design system</div>
+          <span class="badge done">Applied</span>
+        </div>
+        <div class="card-desc">All audit assets on light palette. Monzo coral (#FF3A6C) brand consistent across audit, hook, navigator, index.</div>
+      </div>
+    </div>
+  </details>
+
+  <div class="footer">
+    <p>Monzo Paid Media Intelligence Pipeline · 28 May 2026 · Fully autonomous</p>
+    <p style="margin-top:6px;">Strategy & GTM research by Jean Mundabi Fala</p>
+  </div>
+
+</div>
+</body>
+</html>

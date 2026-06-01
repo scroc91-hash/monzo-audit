@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monzo Abroad — No Foreign Fee. Real Rate. Every Country.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --coral: #FF3A6C;
+    --coral-dark: #e02255;
+    --coral-light: #fff0f3;
+    --bg: #FFFFFF;
+    --surface: #F7F7F2;
+    --surface-2: #F0F0EA;
+    --border: #E4E4DC;
+    --text: #161616;
+    --text-body: #3a3a3a;
+    --text-muted: #6b6b6b;
+    --text-faint: #9a9a9a;
+    --success: #12a24a;
+    --success-bg: #f0faf4;
+    --danger: #e02020;
+    --danger-bg: #fff5f5;
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --mono: 'Geist Mono', 'JetBrains Mono', monospace;
+    --radius: 16px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 8px 32px rgba(0,0,0,0.06);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text-body); font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  .container { max-width: 860px; margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 640px) { .container { padding: 0 20px; } }
+  h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; color: var(--text); line-height: 1.15; }
+  a { color: var(--coral); text-decoration: none; }
+
+  /* ── BUTTONS ── */
+  .btn-primary { display: inline-block; background: var(--coral); color: #fff; padding: 14px 28px; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; transition: background 0.15s, transform 0.1s; white-space: nowrap; }
+  .btn-primary:hover { background: var(--coral-dark); color: #fff; }
+  .btn-primary:active { transform: translateY(-1px); }
+  .btn-ghost { display: inline-block; background: transparent; border: 1.5px solid var(--border); color: var(--text-muted); padding: 14px 22px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+  .btn-ghost:hover { border-color: var(--coral); color: var(--coral); }
+
+  /* ── NAV ── */
+  .nav { border-bottom: 1px solid var(--border); padding: 16px 0; position: sticky; top: 0; background: var(--bg); z-index: 100; }
+  .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .logo { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .logo-mark { width: 32px; height: 32px; background: var(--coral); border-radius: 8px; }
+  .logo-text { font-weight: 800; font-size: 18px; color: var(--text); letter-spacing: -0.02em; }
+  .nav-badge { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 5px 12px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  @media (max-width: 540px) { .nav-badge { display: none; } }
+
+  /* ── HERO ── */
+  .hero { padding: 72px 0 60px; }
+  .hero-label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+  .hero-label::before { content: ''; display: inline-block; width: 20px; height: 2px; background: var(--coral); border-radius: 1px; }
+  .hero h1 { font-size: clamp(34px, 5vw, 52px); margin-bottom: 20px; }
+  .hero-sub { font-size: 17px; color: var(--text-muted); max-width: 600px; margin-bottom: 36px; line-height: 1.65; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+  .trust-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .trust-line .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); flex-shrink: 0; }
+  .trust-line span { font-size: 12.5px; color: var(--text-faint); }
+  .trust-line strong { color: var(--text-muted); }
+
+  /* ── VSL ── */
+  .vsl-section { background: #111118; padding: 56px 0; }
+  .vsl-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--coral); margin-bottom: 12px; }
+  .vsl-section h2 { color: #fff; font-size: clamp(22px, 4vw, 34px); margin-bottom: 32px; max-width: 600px; }
+  .vsl-thumb { position: relative; width: 100%; aspect-ratio: 16/9; background: #1e1e2a; border-radius: var(--radius); overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.08); }
+  .vsl-play { width: 72px; height: 72px; background: var(--coral); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform 0.15s; }
+  .vsl-play:hover { transform: scale(1.08); }
+  .vsl-play svg { width: 28px; height: 28px; fill: #fff; margin-left: 4px; }
+  .vsl-bullets { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; }
+  .vsl-bullet { display: flex; gap: 12px; align-items: flex-start; }
+  .vsl-bullet-dot { width: 20px; height: 20px; border-radius: 50%; background: rgba(255,58,108,0.15); border: 1.5px solid var(--coral); flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; }
+  .vsl-bullet-dot svg { width: 10px; height: 10px; stroke: var(--coral); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .vsl-bullet p { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.55; }
+
+  /* ── SOCIAL PROOF BAR ── */
+  .proof-bar { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); padding: 28px 0; }
+  .proof-bar-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  @media (max-width: 600px) { .proof-bar-inner { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+  .proof-bar-col { text-align: center; padding: 0 16px; border-right: 1px solid var(--border); }
+  .proof-bar-col:last-child { border-right: none; }
+  @media (max-width: 600px) { .proof-bar-col { border-right: none; } }
+  .proof-bar-stars { color: #f59e0b; font-size: 18px; line-height: 1; margin-bottom: 4px; }
+  .proof-bar-stat { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.03em; line-height: 1; margin-bottom: 4px; }
+  .proof-bar-label { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+
+  /* ── OLD WAY vs NEW WAY ── */
+  .oldnew-section { margin: 64px 0; }
+  .oldnew-section h2 { font-size: clamp(22px, 4vw, 32px); margin-bottom: 8px; }
+  .oldnew-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; max-width: 600px; }
+  .oldnew-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .oldnew-table th { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 14px 20px; border-bottom: 1px solid var(--border); text-align: left; }
+  .oldnew-table th.legacy-head { background: var(--danger-bg); color: var(--danger); }
+  .oldnew-table th.monzo-head { background: var(--success-bg); color: var(--success); }
+  .oldnew-table td { padding: 16px 20px; border-bottom: 1px solid var(--border); font-size: 13.5px; vertical-align: top; line-height: 1.55; }
+  .oldnew-table tr:last-child td { border-bottom: none; }
+  .oldnew-table td.legacy-cell { color: var(--danger); background: #fffafa; font-weight: 500; }
+  .oldnew-table td.monzo-cell { color: var(--success); background: #f7fdf9; font-weight: 500; }
+  @media (max-width: 560px) {
+    .oldnew-table, .oldnew-table thead, .oldnew-table tbody, .oldnew-table th, .oldnew-table td, .oldnew-table tr { display: block; }
+    .oldnew-table thead tr { display: none; }
+    .oldnew-table tr { margin-bottom: 12px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .oldnew-table td { border-bottom: 1px solid var(--border); }
+    .oldnew-table td::before { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+    .oldnew-table td.legacy-cell::before { content: 'Your current bank'; color: var(--danger); }
+    .oldnew-table td.monzo-cell::before { content: 'Monzo'; color: var(--success); }
+  }
+
+  /* ── RECEIPT VISUAL ── */
+  .receipts-section { margin: 64px 0; }
+  .receipts-section h2 { font-size: clamp(22px, 4vw, 32px); margin-bottom: 8px; }
+  .receipts-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; }
+  .receipts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 560px) { .receipts-grid { grid-template-columns: 1fr; } }
+  .receipt { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  .receipt-header { padding: 14px 18px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .receipt-header.legacy { background: var(--danger-bg); color: var(--danger); }
+  .receipt-header.monzo { background: var(--success-bg); color: var(--success); }
+  .receipt-body { padding: 20px 18px; background: var(--surface); }
+  .receipt-line { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .receipt-line:last-child { border-bottom: none; }
+  .receipt-line .item { font-size: 13px; color: var(--text-muted); }
+  .receipt-line .amount { font-family: var(--mono); font-size: 14px; font-weight: 700; }
+  .receipt-line .amount.red { color: var(--danger); }
+  .receipt-line .amount.green { color: var(--success); }
+  .receipt-total { display: flex; justify-content: space-between; padding: 14px 0 0; margin-top: 4px; }
+  .receipt-total .label { font-size: 13px; font-weight: 700; color: var(--text); }
+  .receipt-total .total { font-family: var(--mono); font-size: 18px; font-weight: 800; }
+  .receipt-total .total.red { color: var(--danger); }
+  .receipt-total .total.green { color: var(--success); }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-section { background: var(--surface); border-radius: var(--radius); padding: 40px; margin: 48px 0; }
+  .compare-section h2 { font-size: 24px; margin-bottom: 8px; }
+  .compare-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; }
+  .compare-table { width: 100%; border-collapse: collapse; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .compare-table th { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 16px; border-bottom: 1px solid var(--border); text-align: left; }
+  .compare-table th:first-child { background: var(--surface); color: var(--text-faint); }
+  .compare-table th.legacy { background: var(--danger-bg); color: var(--danger); }
+  .compare-table th.monzo { background: var(--success-bg); color: var(--success); }
+  .compare-table th.wise { background: #eff6ff; color: #1d4ed8; }
+  .compare-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-muted); vertical-align: top; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table td:first-child { font-weight: 600; color: var(--text); }
+  .cell-bad { color: var(--danger) !important; font-weight: 600; }
+  .cell-good { color: var(--success) !important; font-weight: 600; }
+  .cell-ok { color: #1d4ed8 !important; font-weight: 600; }
+
+  /* ── FSCS BRIDGE ── */
+  .fscs-banner { background: var(--success-bg); border: 1.5px solid #bbf7d0; border-radius: var(--radius); padding: 24px 28px; margin: 40px 0; display: flex; align-items: flex-start; gap: 16px; }
+  .fscs-icon { width: 40px; height: 40px; background: var(--success); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .fscs-icon svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fscs-text h3 { font-size: 15px; color: var(--text); margin-bottom: 6px; }
+  .fscs-text p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .fscs-text strong { color: var(--success); }
+
+  /* ── MECHANISM ── */
+  .switch-section { margin: 64px 0; }
+  .switch-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral); margin-bottom: 12px; }
+  .switch-section h2 { font-size: clamp(22px, 4vw, 32px); margin-bottom: 8px; }
+  .switch-section-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 36px; max-width: 600px; line-height: 1.6; }
+  .steps-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 22px; }
+  .step-card-num { font-family: var(--mono); font-size: 28px; font-weight: 800; color: var(--coral); letter-spacing: -0.04em; margin-bottom: 12px; }
+  .step-card h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .step-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+  .switch-note { background: var(--surface-2); border-left: 3px solid var(--border); border-radius: 0 8px 8px 0; padding: 14px 18px; font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── FEATURES ── */
+  .features-section { margin: 64px 0; }
+  .features-section h2 { font-size: 28px; margin-bottom: 8px; }
+  .features-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 36px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .feature { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; background: var(--surface); border-radius: 12px; border: 1px solid var(--border); }
+  .feature-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--coral-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .feature-icon svg { width: 18px; height: 18px; stroke: var(--coral); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .feature-text h4 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .feature-text p { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section { margin: 64px 0; }
+  .testimonials-section h2 { font-size: 28px; margin-bottom: 32px; }
+  .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .quote { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 20px; }
+  .quote-text { font-size: 13.5px; color: var(--text-body); line-height: 1.6; margin-bottom: 14px; font-style: italic; }
+  .quote-author { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+  .stars { color: #f59e0b; font-size: 12px; margin-bottom: 10px; }
+  .quote-video { background: #1a1a24; border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .quote-video-thumb { aspect-ratio: 16/9; background: #111118; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .quote-video-play { width: 52px; height: 52px; background: var(--coral); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .quote-video-play svg { width: 20px; height: 20px; fill: #fff; margin-left: 3px; }
+  .quote-video-body { padding: 18px 20px; }
+  .quote-video-text { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.6; margin-bottom: 12px; font-style: italic; }
+  .quote-video-author { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.4); margin-bottom: 10px; }
+  .quote-video-link { font-size: 12px; font-weight: 700; color: var(--coral); }
+
+  /* ── OFFER BREAKDOWN ── */
+  .offer-section { margin: 64px 0; }
+  .offer-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral); margin-bottom: 12px; }
+  .offer-section h2 { font-size: clamp(22px, 4vw, 32px); margin-bottom: 8px; }
+  .offer-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; }
+  .offer-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .offer-table th { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 18px; border-bottom: 1px solid var(--border); text-align: left; background: var(--surface); color: var(--text-muted); }
+  .offer-table td { padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 13.5px; color: var(--text-body); vertical-align: top; }
+  .offer-table tr:last-child td { border-bottom: none; }
+  .offer-table td:first-child { font-weight: 600; color: var(--text); }
+  .offer-table td.legacy-cost { color: var(--danger); font-weight: 600; }
+  .offer-table td.monzo-cost { color: var(--success); font-weight: 700; }
+  .offer-table tr.offer-total td { background: var(--surface); font-weight: 700; }
+
+  /* ── GUARANTEE ── */
+  .guarantee-section { margin: 64px 0; }
+  .guarantee-card { background: #fff0f3; border: 1.5px solid #ffc4d0; border-radius: var(--radius); padding: 36px 40px; }
+  @media (max-width: 560px) { .guarantee-card { padding: 28px 24px; } }
+  .guarantee-card h2 { font-size: clamp(20px, 3.5vw, 28px); color: var(--text); margin-bottom: 16px; }
+  .guarantee-card p { font-size: 15px; color: var(--text-body); line-height: 1.7; margin-bottom: 16px; }
+  .guarantee-note { font-size: 13px; color: var(--text-muted); border-top: 1px solid #ffc4d0; padding-top: 16px; line-height: 1.6; }
+  .guarantee-note strong { color: var(--coral); }
+
+  /* ── FAQ ── */
+  .faq-section { margin: 64px 0; }
+  .faq-section h2 { font-size: clamp(22px, 4vw, 32px); margin-bottom: 32px; }
+  .faq-list { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-q { width: 100%; text-align: left; background: none; border: none; padding: 20px 24px; font-family: var(--font); font-size: 14.5px; font-weight: 700; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; line-height: 1.4; }
+  .faq-q:hover { background: var(--surface); }
+  .faq-icon { width: 24px; height: 24px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.15s; }
+  .faq-icon svg { width: 12px; height: 12px; stroke: var(--text-muted); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+  .faq-item.open .faq-icon { background: var(--coral); border-color: var(--coral); }
+  .faq-item.open .faq-icon svg { stroke: #fff; transform: rotate(45deg); }
+  .faq-a { padding: 0 24px 20px; font-size: 13.5px; color: var(--text-muted); line-height: 1.7; display: none; }
+  .faq-item.open .faq-a { display: block; }
+
+  /* ── FINAL CTA ── */
+  .cta-block { background: var(--text); border-radius: var(--radius); padding: 52px 48px; margin: 64px 0; text-align: center; }
+  @media (max-width: 560px) { .cta-block { padding: 36px 24px; } }
+  .cta-block h2 { color: #fff; font-size: clamp(22px, 4vw, 34px); margin-bottom: 12px; }
+  .cta-block p { color: rgba(255,255,255,0.6); font-size: 14px; margin-bottom: 28px; }
+  .cta-block .btn-primary { background: var(--coral); }
+  .cta-block .legal-small { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 16px; }
+
+  /* ── FOOTER ── */
+  .footer { border-top: 1px solid var(--border); padding: 28px 0; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+  .footer-legal { font-size: 11px; color: var(--text-faint); line-height: 1.7; max-width: 560px; }
+  .footer-credit { font-size: 11px; color: var(--text-faint); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<!-- 1. NAV -->
+<nav class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-mark"></div>
+        <div class="logo-text">Monzo</div>
+      </div>
+      <div class="nav-badge">Zero foreign transaction fees</div>
+      <a class="btn-primary" href="#" style="padding: 10px 18px; font-size: 13px;">Get Monzo &mdash; Free</a>
+    </div>
+  </div>
+</nav>
+
+<!-- 2. HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-label">Abroad Spender &mdash; For anyone who travels more than once a year</div>
+    <h1>Your Barclays card cost £14.95 in Barcelona. <span style="color:var(--coral)">Your Monzo card cost £0.</span></h1>
+    <p class="hero-sub">Barclays, HSBC and NatWest charge between 2.75% and 2.99% every time you pay in a foreign currency. On £500 in hotel and restaurant bills: £14.95 gone. No notification. Monzo charges nothing and tells you exactly what you spent the moment you pay.</p>
+    <div class="cta-row">
+      <a class="btn-primary" href="#">Switch Before Your Next Trip</a>
+      <a class="btn-ghost" href="#">See the full comparison</a>
+    </div>
+    <div class="trust-line">
+      <div class="dot"></div>
+      <span><strong>14 million accounts</strong> &middot; Zero foreign fees &middot; Works in 200+ countries &middot; FSCS protected</span>
+    </div>
+  </div>
+</section>
+
+<!-- 3. VSL -->
+<section class="vsl-section">
+  <div class="container">
+    <div class="vsl-eyebrow">WATCH &middot; 5 MINUTES</div>
+    <h2>How to stop your bank charging you abroad</h2>
+    <div class="vsl-thumb" role="button" aria-label="Play video">
+      <div class="vsl-play">
+        <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </div>
+    </div>
+    <div class="vsl-bullets">
+      <div class="vsl-bullet">
+        <div class="vsl-bullet-dot">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <p>What 2.99% actually costs on a typical European holiday</p>
+      </div>
+      <div class="vsl-bullet">
+        <div class="vsl-bullet-dot">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <p>Why Wise and Revolut aren't always the safer option (FSCS)</p>
+      </div>
+      <div class="vsl-bullet">
+        <div class="vsl-bullet-dot">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <p>How to switch your main card before your next trip &mdash; in 7 days</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SOCIAL PROOF BAR -->
+<section class="proof-bar">
+  <div class="container">
+    <div class="proof-bar-inner">
+      <div class="proof-bar-col">
+        <div class="proof-bar-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+        <div class="proof-bar-label">4.5 on Trustpilot</div>
+      </div>
+      <div class="proof-bar-col">
+        <div class="proof-bar-stat">14M</div>
+        <div class="proof-bar-label">Accounts</div>
+      </div>
+      <div class="proof-bar-col">
+        <div class="proof-bar-stat">200+</div>
+        <div class="proof-bar-label">Countries</div>
+      </div>
+      <div class="proof-bar-col">
+        <div class="proof-bar-stat">FSCS</div>
+        <div class="proof-bar-label">Protected</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. OLD WAY vs NEW WAY -->
+<section class="oldnew-section">
+  <div class="container">
+    <h2>What your current bank card costs abroad. Compared.</h2>
+    <p class="oldnew-sub">Five ways your bank is charging you money you don't need to spend.</p>
+    <table class="oldnew-table">
+      <thead>
+        <tr>
+          <th class="legacy-head">Your current bank &times;</th>
+          <th class="monzo-head">Monzo &#10003;</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="legacy-cell">Foreign transaction fee: 2.75&ndash;2.99% on every payment</td>
+          <td class="monzo-cell">£0. Always.</td>
+        </tr>
+        <tr>
+          <td class="legacy-cell">ATM abroad: £1.50&ndash;£5 per withdrawal plus conversion fee</td>
+          <td class="monzo-cell">Free up to £200/month. Then 3% &mdash; disclosed upfront.</td>
+        </tr>
+        <tr>
+          <td class="legacy-cell">Exchange rate: the bank's own marked-up rate</td>
+          <td class="monzo-cell">Real Mastercard rate &mdash; the same rate banks use between themselves</td>
+        </tr>
+        <tr>
+          <td class="legacy-cell">FSCS cover: yes, if your bank is FCA-regulated &mdash; but not if you use Wise or Revolut</td>
+          <td class="monzo-cell">Yes &mdash; unlike Wise or Revolut's e-money licence, Monzo is a regulated bank</td>
+        </tr>
+        <tr>
+          <td class="legacy-cell">Suspicious transaction freeze: call the bank, prove it's you, wait</td>
+          <td class="monzo-cell">Freeze and unfreeze your card instantly in the app</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 6. RECEIPT COMPARISON -->
+<section class="receipts-section">
+  <div class="container">
+    <h2>Same trip. Two bank accounts. Different bills.</h2>
+    <p class="receipts-sub">Based on one week in Portugal with £500 total spending. Legacy bank fees are standard published tariffs as of May 2026.</p>
+    <div class="receipts-grid">
+      <div class="receipt">
+        <div class="receipt-header legacy">Your Barclays statement &mdash; one week in Portugal</div>
+        <div class="receipt-body">
+          <div class="receipt-line">
+            <div class="item">Dinner &euro;60 (&asymp;£51) &mdash; foreign fee</div>
+            <div class="amount red">+ £1.53</div>
+          </div>
+          <div class="receipt-line">
+            <div class="item">Hotel &euro;350 (&asymp;£297) &mdash; foreign fee</div>
+            <div class="amount red">+ £8.91</div>
+          </div>
+          <div class="receipt-line">
+            <div class="item">Groceries &euro;45 (&asymp;£38) &mdash; foreign fee</div>
+            <div class="amount red">+ £1.14</div>
+          </div>
+          <div class="receipt-line">
+            <div class="item">Notification of all charges</div>
+            <div class="amount red">Monday AM</div>
+          </div>
+          <div class="receipt-total">
+            <div class="label">Total foreign fees</div>
+            <div class="total red">£11.58</div>
+          </div>
+        </div>
+      </div>
+      <div class="receipt">
+        <div class="receipt-header monzo">Your Monzo statement &mdash; same trip</div>
+        <div class="receipt-body">
+          <div class="receipt-line">
+            <div class="item">Dinner &euro;60 (&asymp;£51) &mdash; foreign fee</div>
+            <div class="amount green">£0.00</div>
+          </div>
+          <div class="receipt-line">
+            <div class="item">Hotel &euro;350 (&asymp;£297) &mdash; foreign fee</div>
+            <div class="amount green">£0.00</div>
+          </div>
+          <div class="receipt-line">
+            <div class="item">Groceries &euro;45 (&asymp;£38) &mdash; foreign fee</div>
+            <div class="amount green">£0.00</div>
+          </div>
+          <div class="receipt-line">
+            <div class="item">Notification of all charges</div>
+            <div class="amount green">Instant</div>
+          </div>
+          <div class="receipt-total">
+            <div class="label">Total foreign fees</div>
+            <div class="total green">£0.00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. COMPARISON TABLE -->
+<section>
+  <div class="container">
+    <div class="compare-section">
+      <h2>Monzo vs Wise vs your legacy bank for travel</h2>
+      <p class="compare-sub">The three options people compare. Here's what's actually different.</p>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th class="legacy">Barclays / HSBC</th>
+            <th class="monzo">Monzo</th>
+            <th class="wise">Wise</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Foreign transaction fee</td>
+            <td class="cell-bad">2.75&ndash;2.99%</td>
+            <td class="cell-good">£0</td>
+            <td class="cell-ok">0.4&ndash;2% per transfer</td>
+          </tr>
+          <tr>
+            <td>Exchange rate</td>
+            <td class="cell-bad">Bank rate (markup)</td>
+            <td class="cell-good">Real Mastercard rate</td>
+            <td class="cell-ok">Mid-market rate (small fee)</td>
+          </tr>
+          <tr>
+            <td>ATM abroad (fee-free limit)</td>
+            <td class="cell-bad">£1.50&ndash;£5 per use</td>
+            <td class="cell-good">£200/month fee-free</td>
+            <td class="cell-ok">£200/month then 1.75%</td>
+          </tr>
+          <tr>
+            <td>FSCS protection</td>
+            <td class="cell-good">Yes (£85k)</td>
+            <td class="cell-good">Yes (£85k)</td>
+            <td class="cell-bad">No &mdash; not a bank</td>
+          </tr>
+          <tr>
+            <td>Instant freeze if lost</td>
+            <td>App &mdash; sometimes delayed</td>
+            <td class="cell-good">Instant, in-app</td>
+            <td class="cell-good">Instant, in-app</td>
+          </tr>
+          <tr>
+            <td>Weekend FX restrictions</td>
+            <td>&mdash;</td>
+            <td class="cell-good">None</td>
+            <td class="cell-bad">Some weekend markups</td>
+          </tr>
+          <tr>
+            <td>Account freeze risk</td>
+            <td>Low</td>
+            <td class="cell-good">Low</td>
+            <td>Moderate (documented cases)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FSCS BRIDGE -->
+<section>
+  <div class="container">
+    <div class="fscs-banner">
+      <div class="fscs-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="fscs-text">
+        <h3>Wise has no FSCS protection. Monzo does.</h3>
+        <p>Wise is an FCA-authorised payment institution &mdash; not a bank. Your money is held under safeguarding rules. If Wise had financial difficulties, your money would be in the safeguarding pool &mdash; not automatically returned. <strong>Monzo is a PRA-authorised bank, FSCS protected up to £85,000</strong> &mdash; the same protection as Barclays or NatWest. By law.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. MECHANISM — The Travel Switch -->
+<section class="switch-section">
+  <div class="container">
+    <div class="switch-eyebrow">HOW TO SWITCH</div>
+    <h2>Switch your travel card in 7 days. Keep using your old one until then.</h2>
+    <p class="switch-section-sub">You don't have to switch your main account to use Monzo abroad. Open it. Try it on your next trip. Switch your main account later if you want.</p>
+    <div class="steps-cards">
+      <div class="step-card">
+        <div class="step-card-num">01</div>
+        <h3>Open Monzo &mdash; same day</h3>
+        <p>Download the app. Take a selfie. Verify your ID. Your account is open and your card is ordered &mdash; usually within a few hours. No branch. No credit check.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-card-num">02</div>
+        <h3>Use Monzo for your next trip</h3>
+        <p>Your existing card stays live during any switch &mdash; nothing breaks. Use Monzo on your next holiday. See the difference yourself: £0 in fees on the statement.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-card-num">03</div>
+        <h3>Switch everything once you're happy</h3>
+        <p>Or keep both. Many people use Monzo for travel and abroad, keep their old bank for everything else. Switch your main account when you're ready &mdash; takes 7 working days via CASS.</p>
+      </div>
+    </div>
+    <div class="switch-note">You don't have to switch your main account to use Monzo abroad. Open it. Try it on your next trip. Switch your main account later if you want.</div>
+  </div>
+</section>
+
+<!-- 10. FEATURES -->
+<section class="features-section">
+  <div class="container">
+    <h2>What makes Monzo your best travel card</h2>
+    <p class="features-sub">Beyond the zero-fee headline.</p>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>Works in 200+ countries &mdash; zero setup, zero fees</h4>
+          <p>Anywhere Mastercard is accepted. No need to notify Monzo before you travel. It just works.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>Know what you spent the second you pay</h4>
+          <p>Not 2 days later. The moment your card is charged, you get a notification with the exact amount in local currency and pounds.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>Freeze your card instantly if it's lost</h4>
+          <p>Left your card at the hotel bar? Freeze it in the app in seconds. Unfreeze when you find it. No phone call to a hold queue.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>Withdraw up to £200/month abroad &mdash; no ATM fee</h4>
+          <p>Two £100 withdrawals in Thailand: £0 fee. After £200/month: 3% &mdash; always disclosed before you confirm.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>Talk to support in any timezone</h4>
+          <p>Problem at 2am in Tokyo? In-app chat. Median response 3 minutes. No international call charges. No hold music.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>FSCS protected in every country</h4>
+          <p>Unlike Wise or Revolut's e-money licence. Your money is protected by UK law wherever you are in the world, up to £85,000.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="container">
+    <h2>From travellers who switched</h2>
+    <div class="quotes">
+      <div class="quote">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="quote-text">"Got back from Greece and Barclays had charged me £38 in transaction fees. Same trip with Monzo the year after: £0. I showed my husband the statements side by side."</div>
+        <div class="quote-author">Priya, 29 &mdash; switched from Barclays</div>
+      </div>
+      <div class="quote">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="quote-text">"I use Monzo in Japan, Vietnam and Morocco. Works everywhere. I've never paid a foreign fee. I've saved probably £200 this year."</div>
+        <div class="quote-author">Daniel, 33 &mdash; frequent traveller</div>
+      </div>
+      <div class="quote">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="quote-text">"I'm a nurse. I work abroad 3 months a year. The idea that I was giving Barclays £90 in fees I didn't need to pay is genuinely annoying."</div>
+        <div class="quote-author">Niamh, 31 &mdash; travel nurse</div>
+      </div>
+      <div class="quote-video">
+        <div class="quote-video-thumb" role="button" aria-label="Play video testimonial">
+          <div class="quote-video-play">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+        </div>
+        <div class="quote-video-body">
+          <div class="quote-video-text">"I filmed this in the airport because someone asked me if I really pay nothing abroad. Watch me pay for coffee in Madrid."</div>
+          <div class="quote-video-author">Kezia M. &mdash; Madrid Airport</div>
+          <a href="#" class="quote-video-link">Watch 2 min &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. OFFER BREAKDOWN -->
+<section class="offer-section">
+  <div class="container">
+    <div class="offer-eyebrow">WHAT YOU GET</div>
+    <h2>Everything the right travel card gives you. At £0.</h2>
+    <p class="offer-sub">What you'd pay for the same features if you bought them separately &mdash; or what they cost you now without knowing.</p>
+    <table class="offer-table">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>What others charge</th>
+          <th>Monzo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Foreign transaction fees</td>
+          <td class="legacy-cost">£38&ndash;£90/year (2 holidays)</td>
+          <td class="monzo-cost">£0</td>
+        </tr>
+        <tr>
+          <td>ATM withdrawals abroad</td>
+          <td class="legacy-cost">£3&ndash;£5 per use</td>
+          <td class="monzo-cost">Free to £200/month</td>
+        </tr>
+        <tr>
+          <td>Real exchange rate (no markup)</td>
+          <td class="legacy-cost">0.5&ndash;1% markup at most banks</td>
+          <td class="monzo-cost">Real Mastercard rate</td>
+        </tr>
+        <tr>
+          <td>Instant spending notifications</td>
+          <td class="legacy-cost">Often delayed 24&ndash;48h</td>
+          <td class="monzo-cost">Instant</td>
+        </tr>
+        <tr>
+          <td>Card freeze and unfreeze in app</td>
+          <td class="legacy-cost">Call the bank</td>
+          <td class="monzo-cost">Instant in the app</td>
+        </tr>
+        <tr>
+          <td>FSCS protection abroad</td>
+          <td>Yes at regulated banks only &mdash; not at Wise</td>
+          <td class="monzo-cost">Yes &mdash; Monzo is a regulated bank</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="offer-total">
+          <td>Total foreign fees on 2 holidays</td>
+          <td class="legacy-cost">~£60&ndash;£90 average</td>
+          <td class="monzo-cost">£0</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
+
+<!-- 13. GUARANTEE -->
+<section class="guarantee-section">
+  <div class="container">
+    <div class="guarantee-card">
+      <h2>If Monzo charges you a foreign transaction fee, we'll refund it.</h2>
+      <p>We don't charge foreign transaction fees on the standard account. If a merchant adds a fee (Dynamic Currency Conversion &mdash; when they offer to charge you in pounds at their own rate), that's the merchant, not us &mdash; and we tell you how to avoid it. If Monzo ever charges you a fee we said we wouldn't, contact support in the app. We fix it.</p>
+      <div class="guarantee-note"><strong>ATM withdrawals over £200/month: 3% fee.</strong> This is disclosed before you withdraw. No surprises.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <h2>Common questions</h2>
+    <div class="faq-list">
+
+      <div class="faq-item open">
+        <button class="faq-q" aria-expanded="true">
+          Are there really zero foreign transaction fees?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">Yes &mdash; on the standard free Monzo account, there are no foreign transaction fees. You pay the real Mastercard exchange rate, with no markup. The only fee to know: ATM withdrawals over £200/month abroad are charged at 3%. That's disclosed in the app before you withdraw.</div>
+      </div>
+
+      <div class="faq-item open">
+        <button class="faq-q" aria-expanded="true">
+          How much can I withdraw from ATMs abroad for free?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">£200 per rolling 30-day period, fee-free. After £200, it's 3% per withdrawal. For most travellers, £200/month covers all ATM needs. The rule resets on a rolling basis &mdash; not on the 1st of each month.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Is Monzo safer abroad than my normal bank?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">In terms of FSCS protection, yes &mdash; Monzo is fully FSCS-protected, unlike Wise or Revolut which operate as e-money institutions. In terms of card security, Monzo lets you freeze and unfreeze your card instantly in the app. Most legacy banks require a phone call. If your card is lost or stolen abroad, you can freeze it in seconds and order a replacement.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          What happens if my card is stolen abroad?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">Freeze it instantly in the Monzo app. Order a replacement with one tap. If there are any fraudulent transactions, report them in the app. Monzo's fraud team typically responds within minutes. You are protected by Monzo's fraud policy and by your statutory UK consumer rights.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Does Monzo work in countries outside Europe?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">Yes &mdash; Monzo works in 200+ countries wherever Mastercard is accepted. There are no foreign transaction fees anywhere in the world. ATM withdrawals follow the same £200/month free rule globally.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Is Monzo FSCS protected unlike Wise?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">Yes. Monzo is a licensed bank, regulated by the FCA and PRA. Your money is FSCS-protected up to £85,000. Wise is an e-money institution &mdash; not a bank. Your money at Wise is safeguarded (held separately from Wise's own funds) but is not FSCS-protected. If Wise had financial difficulties, your money would be in the safeguarding pool &mdash; not automatically returned to you. This distinction matters for money you hold long-term.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Can I use Google Pay or Apple Pay abroad?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">Yes. Monzo works with Google Pay, Apple Pay and Samsung Pay. No setup needed once your card is in your phone's wallet. Works everywhere contactless and chip-and-PIN are accepted.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          What's the exchange rate?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">Monzo uses the real Mastercard exchange rate &mdash; the interbank rate that banks use with each other, with no markup. This is the best publicly available rate. Legacy banks add 0.5&ndash;1% on top of this rate as their margin. Monzo does not.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section>
+  <div class="container">
+    <div class="cta-block">
+      <h2>Switch before your next trip costs you another £14.95.</h2>
+      <p>Free to open. No monthly fee. No foreign fees. Takes minutes.</p>
+      <a class="btn-primary" href="#">Get Monzo &mdash; It's Free</a>
+      <div class="legal-small">14 million accounts &middot; 200+ countries &middot; FSCS protected &middot; FCA authorised</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-legal">
+        Monzo Bank Limited is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority (FRN: 730427). Monzo Bank Limited is registered in England and Wales, No. 9446231. Registered address: Broadwalk House, 5 Appold Street, London EC2A 2AG. Deposits are protected by the Financial Services Compensation Scheme (FSCS) up to £85,000 per eligible depositor. Foreign transaction fee: £0 (real Mastercard exchange rate applied at time of transaction). ATM withdrawals: fee-free up to £200/month, then 3% per withdrawal. All competitor fees are representative of standard published tariffs as of May 2026 &mdash; check your bank's current tariff. Wise is not a bank and is not FSCS-protected (correct as of May 2026). 18+. UK residents only. Ts&amp;Cs apply.
+      </div>
+      <div class="footer-credit">Strategy &amp; GTM research<br>by Jean Mundabi Fala</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  var items = document.querySelectorAll('.faq-item');
+  items.forEach(function(item) {
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function() {
+      var isOpen = item.classList.contains('open');
+      item.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

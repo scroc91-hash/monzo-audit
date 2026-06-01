@@ -1,0 +1,221 @@
+{
+  "company": "Monzo",
+  "slug": "monzo",
+  "extracted_at": "2026-05-06T13:08:17.037Z",
+  "stats": {
+    "total_ads": 17,
+    "platforms": [
+      "meta-library"
+    ],
+    "ads_with_ctas": 15,
+    "unique_ctas": [
+      "Play Video",
+      "Apply Now",
+      "Sign Up",
+      "Download",
+      "Learn More"
+    ],
+    "landing_pages_crawled": 0,
+    "avg_form_fields": null,
+    "avg_cta_count": null,
+    "avg_load_time_ms": null,
+    "pages_with_testimonials": 0,
+    "pages_with_star_ratings": 0,
+    "pages_with_client_logos": 0,
+    "pages_with_guarantee": 0,
+    "pages_with_security_badges": 0
+  },
+  "regulatory": {
+    "primary_regulator": null,
+    "secondary_regulators": [],
+    "mandatory_rules": [
+      "Ads must not mislead: CAP Code 3.1 — Ads must not materially mislead or be likely to do so by inaccuracy, ambiguity, exaggeration, omission, or otherwise.",
+      "Ads must not harm: CAP Code 4.1 — Ads must not cause serious or widespread offence.",
+      "Evidence for claims: CAP Code 3.7 — Before distributing an ad, marketers must hold documentary evidence to prove claims."
+    ],
+    "compliance_summary": {
+      "total_ads_checked": 17,
+      "mandatory_violations": null,
+      "high_priority_flags": null,
+      "fully_compliant": 17
+    },
+    "ad_violations": []
+  },
+  "ads": [
+    {
+      "platform": "meta-library",
+      "index": 1,
+      "copy": "​",
+      "cta": null,
+      "format": null,
+      "sponsor": null,
+      "date_started": null,
+      "platforms_targeted": []
+    },
+    {
+      "platform": "meta-library",
+      "index": 2,
+      "copy": "",
+      "cta": null,
+      "format": null,
+      "sponsor": null,
+      "date_started": null,
+      "platforms_targeted": []
+    },
+    {
+      "platform": "meta-library",
+      "index": 3,
+      "copy": "0:00 / 0:12",
+      "cta": "Play Video",
+      "format": null,
+      "sponsor": null,
+      "date_started": null,
+      "platforms_targeted": []
+    },
+    {
+      "platform": "meta-library",
+      "index": 4,
+      "copy": "0:00 / 0:06",
+      "cta": "Play Video",
+      "format": null,
+      "sponsor": null,
+      "date_started": null,
+      "platforms_targeted": []
+    },
+    {
+      "platform": "meta-library",
+      "index": 5,
+      "copy": "0:00 / 0:10",
+      "cta": "Play Video",
+      "format": null,
+      "sponsor": null,
+      "date_started": null,
+      "platforms_targeted": []
+    },
+    {
+      "platform": "meta-library",
+      "index": 6,
+      "copy": "Over 80% of Monzo Business applications are accepted the same day. Ts&Cs apply. MONZO.COM/BUSINESS Apply in minutes.",
+      "cta": "Apply Now",
+      "format": "link",
+      "sponsor": null,
+      "date_started": "7 Mar 2026",
+      "platforms_targeted": null
+    },
+    {
+      "platform": "meta-library",
+      "index": 7,
+      "copy": "Switch to Monzo Business and join the 800,000 other UK businesses already banking with us. Ts&Cs apply. MONZO.COM/BUSINESS Apply in minutes",
+      "cta": "Sign Up",
+      "format": "video",
+      "sponsor": null,
+      "date_started": "1 Apr 2026",
+      "platforms_targeted": null
+    },
+    {
+      "platform": "meta-library",
+      "index": 8,
+      "copy": "18+, Eligibility criteria applies. You’ll need a Monzo current account to apply for Flex. UK Residents. Ts&Cs apply. Missed payments may negatively impact credit scores. 29% APR representative (variable). MONZO.COM/FLEX Download your new favourite bank",
+      "cta": "Download",
+      "format": "link",
+      "sponsor": null,
+      "date_started": "2 Apr 2026",
+      "platforms_targeted": null
+    },
+    {
+      "platform": "meta-library",
+      "index": 9,
+      "copy": "Kids get their own neon card. Ages 6–15. Parent/guardian account needed. Ts&Cs apply. Kids can now Monzo too",
+      "cta": "Apply Now",
+      "format": "video",
+      "sponsor": null,
+      "date_started": "2 Mar 2026",
+      "platforms_targeted": null
+    },
+    {
+      "platform": "meta-library",
+      "index": 10,
+      "copy": "Over 80% of Monzo Business applications are accepted the same day. Ts&Cs apply. MONZO.COM/BUSINESS Apply in minutes.",
+      "cta": "Apply Now",
+      "format": "link",
+      "sponsor": null,
+      "date_started": "6 Mar 2026",
+      "platforms_targeted": null
+    },
+    {
+      "platform": "meta-library",
+      "index": 11,
+      "copy": "Identify your B2B website visitors even when they work remotely Generate more leads from your own website traffic",
+      "cta": "Learn More",
+      "format": "static",
+      "sponsor": null,
+      "date_started": "2 Jan 2023",
+      "platforms_targeted": null
+    },
+    {
+      "platform": "meta-library",
+      "index": 12,
+      "copy": "Automate tax saving and export transactions in minutes with tax pots. Ts&Cs apply. MONZO.COM/BUSINESS Apply in minutes.",
+      "cta": "Apply Now",
+      "format": "link",
+      "sponsor": null,
+      "date_started": "6 Mar 2026",
+      "platforms_targeted": null
+    },
+    {
+      "platform": "meta-library",
+      "index": 13,
+      "copy": "Free, HMRC-recognised software built into Monzo Business as standard. Ts&Cs apply. MONZO.COM/BUSINESS Apply in minutes.",
+      "cta": "Apply Now",
+      "format": "link",
+      "sponsor": null,
+      "date_started": "23 Apr 2026",
+      "platforms_targeted": null
+    },
+    {
+      "platform": "meta-library",
+      "index": 14,
+      "copy": "14 million people bank with Monzo – and we have room for you too! Get your own hot coral card to start enjoying easy banking. UK residents, Ts&Cs apply. Sign up to Monzo",
+      "cta": "Apply Now",
+      "format": "static",
+      "sponsor": null,
+      "date_started": "24 Apr 2026",
+      "platforms_targeted": null
+    },
+    {
+      "platform": "meta-library",
+      "index": 15,
+      "copy": "14 million people bank with Monzo – and we have room for you too! Get your own hot coral card to start enjoying easy banking. 18+. UK residents only, Ts&Cs apply. Sign up to Monzo",
+      "cta": "Download",
+      "format": "static",
+      "sponsor": null,
+      "date_started": "3 Mar 2026",
+      "platforms_targeted": null
+    },
+    {
+      "platform": "meta-library",
+      "index": 16,
+      "copy": "14 million people trust Monzo with their banking. UK residents, Ts&Cs apply. Monzo, your new favourite bank",
+      "cta": "Apply Now",
+      "format": "video",
+      "sponsor": null,
+      "date_started": "10 Apr 2026",
+      "platforms_targeted": null
+    },
+    {
+      "platform": "meta-library",
+      "index": 17,
+      "copy": "Spend abroad with no fees. We pass Mastercard’s exchange rate directly onto you, without sneaky fees or extra charges. UK residents, Ts&Cs apply. Sign up to Monzo Pay anywhere and in any currency.",
+      "cta": "Apply Now",
+      "format": "static",
+      "sponsor": null,
+      "date_started": "29 Apr 2026",
+      "platforms_targeted": null
+    }
+  ],
+  "landing_pages": [],
+  "research_files": {},
+  "raw_ad_data_paths": [
+    "/Users/jeanmundabifala/Documents/Ai audit/ad-audit-tool/output/monzo/2026-05-06/meta-library/ad-data.json"
+  ]
+}

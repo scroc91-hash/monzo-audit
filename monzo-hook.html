@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monzo Audit Hook · Jean Mundabi Fala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f8f7f4;
+    --surface: #ffffff;
+    --border: #e8e2db;
+    --text-primary: #1c1410;
+    --text-body: #4a3f38;
+    --text-muted: #9c8880;
+    --text-faint: #c4b8b0;
+    --accent: #FF3A6C;
+    --accent-hover: #e02d5c;
+    --danger: #c0392b;
+    --success: #2d6a4f;
+    --warning: #b7791f;
+    --font: 'Geist', system-ui, -apple-system, sans-serif;
+    --mono: 'Geist Mono', 'JetBrains Mono', monospace;
+    --radius: 14px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text-body);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+  }
+  .page { max-width: 760px; margin: 0 auto; padding: 60px 40px; }
+  @media (max-width: 640px) { .page { padding: 32px 20px; } }
+  h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; color: var(--text-primary); line-height: 1.15; }
+
+  .eyebrow {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .accent-bar { width: 24px; height: 3px; background: var(--accent); border-radius: 2px; }
+
+  .hook-title {
+    font-size: 38px; font-weight: 800; letter-spacing: -0.04em;
+    color: var(--text-primary); margin-bottom: 10px; line-height: 1.1;
+  }
+  .hook-sub { font-size: 16px; color: var(--text-muted); margin-bottom: 48px; }
+
+  /* STAT CARDS */
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 40px; }
+  @media (max-width: 640px) { .stat-row { grid-template-columns: 1fr; } }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    box-shadow: 0 2px 8px rgba(28,20,16,0.05);
+  }
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 52px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--danger);
+    margin-bottom: 10px;
+  }
+  .stat-num.neutral { color: var(--text-primary); }
+  .stat-num.accent { color: var(--accent); }
+  .stat-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 10px;
+  }
+  .stat-desc { font-size: 14px; color: var(--text-body); line-height: 1.6; }
+
+  /* KILLER FINDING */
+  .killer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 28px 28px;
+    margin-bottom: 40px;
+    box-shadow: 0 2px 8px rgba(28,20,16,0.05);
+  }
+  .killer .kf-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+  }
+  .killer .kf-text {
+    font-size: 16px; color: var(--text-primary); line-height: 1.75; font-weight: 500;
+  }
+
+  /* CTA BAR */
+  .cta-bar {
+    background: var(--accent);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+    margin-bottom: 32px;
+  }
+  .cta-question { font-size: 16px; font-weight: 700; color: #ffffff; }
+  .cta-reply { font-size: 14px; color: rgba(255,255,255,0.85); margin-top: 2px; }
+
+  /* BOTTOM ROW */
+  .bottom-row {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+    border-top: 1px solid var(--border); padding-top: 20px;
+  }
+  .by { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .by strong { color: var(--text-body); }
+  .audit-link {
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    text-decoration: none;
+  }
+  .audit-link:hover { color: var(--accent-hover); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="eyebrow">
+    <div class="accent-bar"></div>
+    Monzo Bank &nbsp;·&nbsp; Paid Media Intelligence &nbsp;·&nbsp; May 2026
+  </div>
+
+  <div class="hook-title">It's not a budget problem.<br>It's an awareness problem.</div>
+  <div class="hook-sub">Three findings. One structural diagnosis. No vague recommendations.</div>
+
+  <!-- STATS -->
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-num">0</div>
+      <div class="stat-label">FSCS Mentions in Ads</div>
+      <div class="stat-desc">The #1 reason people don't switch is "is it a real bank?" Not one ad answers it. FSCS protection — £85,000, same as Barclays — never appears.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num neutral">3×</div>
+      <div class="stat-label">Near-Identical "14M" Ads</div>
+      <div class="stat-desc">Three near-identical trust ads running to cold audiences who haven't decided to leave their bank yet. L5 copy. L2 people. Three-level gap.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">0</div>
+      <div class="stat-label">LinkedIn Ads Found</div>
+      <div class="stat-desc">800,000 business customers. Zero LinkedIn ads. Starling is there. Tide is there. Monzo isn't. The SME channel is completely uncontested.</div>
+    </div>
+  </div>
+
+  <!-- KILLER FINDING -->
+  <div class="killer">
+    <div class="kf-label">The Killer Finding</div>
+    <div class="kf-text">
+      Monzo doesn't have a budget problem. It has an awareness problem. The ads speak to the most-aware buyer. But the audience hasn't decided to switch banks yet. That's a three-level gap. No targeting fix changes that. The copy has to meet people where they are.
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-bar">
+    <div>
+      <div class="cta-question">I've put together a full analysis with specific recommendations.</div>
+      <div class="cta-reply">Want me to send it over?</div>
+    </div>
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="bottom-row">
+    <div class="by">
+      Strategy &amp; GTM research by <strong>Jean Mundabi Fala</strong><br>
+      jeanmundabi@gmail.com
+    </div>
+    <a class="audit-link" href="monzo-audit.html">View Full Audit →</a>
+  </div>
+
+</div>
+</body>
+</html>

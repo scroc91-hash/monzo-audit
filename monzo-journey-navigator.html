@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monzo — Ad-to-LP Journey Navigator</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #f8f7f4;
+    --card: #ffffff;
+    --border: #e8e2db;
+    --txt: #1c1410;
+    --muted: #9c8880;
+    --dim: #6b5f58;
+    --accent: #FF3A6C;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--txt);
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+    font-size: 16px;
+  }
+
+  .page { max-width: 1100px; margin: 0 auto; }
+
+  /* ── Header ── */
+  .header { margin-bottom: 40px; }
+  .breadcrumb { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+  .title-main { font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+  .company-name { font-size: 46px; font-weight: 800; letter-spacing: -0.04em; color: var(--txt); line-height: 1; }
+  .header-right { text-align: right; font-size: 12px; color: var(--muted); line-height: 1.8; }
+
+  /* ── Stat bar ── */
+  .stat-bar { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .stat-cell { padding: 18px 20px; border-right: 1px solid var(--border); }
+  .stat-cell:last-child { border-right: none; }
+  .stat-num { font-size: 40px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--accent); }
+  .stat-num.red { color: #ef4444; }
+  .stat-num.amber { color: #f59e0b; }
+  .stat-lbl { font-size: 11px; color: var(--dim); margin-top: 6px; font-weight: 500; }
+
+  /* ── Section ── */
+  .section { margin-bottom: 48px; }
+  .section-header { font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #334155; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+
+  /* ── Choke box ── */
+  .choke-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 3px solid #c0392b; border-radius: 12px; padding: 18px 20px; margin-bottom: 24px; }
+  .choke-label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #c0392b; margin-bottom: 8px; }
+  .choke-text { font-size: 16px; color: #4a3f38; line-height: 1.7; }
+  .choke-text strong { color: #1c1410; }
+
+  /* ── Gap table ── */
+  .gap-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .gap-table th { text-align: left; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #334155; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  .gap-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .gap-table tr:last-child td { border-bottom: none; }
+  .gap-table tr:hover td { background: #f3f0ec; }
+  .level-chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 4px; border: 1px solid; white-space: nowrap; }
+
+  /* ── Journey row ── */
+  .journey-row { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+  .journey-row-header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+  .journey-id { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); font-family: 'JetBrains Mono', monospace; }
+  .journey-segment { font-size: 12.5px; color: var(--muted); flex: 1; }
+  .status-badge { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 4px; color: #ef4444; }
+
+  /* ── Issues ── */
+  .issues-list { background: #fef9f8; border: 1px solid #e8e2db; border-radius: 10px; padding: 14px 16px; margin-bottom: 20px; }
+  .issue-item { font-size: 14px; color: #4a3f38; line-height: 1.6; padding: 4px 0; display: flex; gap: 8px; }
+  .issue-dot { color: #c0392b; flex-shrink: 0; margin-top: 2px; }
+
+  /* ── Path headers ── */
+  .path-header { display: flex; align-items: center; gap: 10px; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin: 20px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .path-header.broken { color: #c0392b; border-color: #fecaca; }
+  .path-header.fixed { color: #15803d; border-color: #86efac; }
+  .path-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .path-dot.broken { background: #c0392b; }
+  .path-dot.fixed { background: #15803d; }
+
+  /* ── BROKEN PATH: 3-col flow ── */
+  .broken-flow { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; align-items: stretch; margin-bottom: 8px; }
+
+  .journey-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+
+  .card-label { display: flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .platform-tag { background: #f3f0ec; border: 1px solid var(--border); border-radius: 4px; padding: 2px 8px; font-size: 10px; color: var(--muted); }
+  .absent-tag { background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 4px; padding: 2px 8px; font-size: 10px; color: #7c3aed; }
+  .lp-tag { background: #f3f0ec; border: 1px solid var(--border); border-radius: 4px; padding: 2px 8px; font-size: 10px; color: var(--muted); }
+
+  .awareness-badge { display: flex; align-items: center; gap: 10px; border: 1px solid; border-radius: 8px; padding: 8px 12px; }
+  .aw-pips { display: flex; gap: 4px; }
+  .aw-pip { width: 10px; height: 10px; border-radius: 2px; background: #e8e2db; flex-shrink: 0; }
+  .aw-label { font-size: 11.5px; font-weight: 700; }
+
+  .ad-headline { font-size: 15px; font-weight: 700; color: var(--txt); line-height: 1.35; }
+  .ad-footer { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ad-cta-tag { background: #f3f0ec; border: 1px solid var(--border); border-radius: 4px; padding: 3px 10px; font-size: 11px; color: var(--dim); font-weight: 600; }
+  .ad-dest { font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+  .score-row { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .score-item { flex: 1; text-align: center; }
+  .score-val { font-size: 20px; font-weight: 800; display: block; line-height: 1; }
+  .score-lbl { font-size: 11px; color: var(--dim); font-weight: 700; letter-spacing: 0.06em; }
+
+  .lp-url { font-size: 11.5px; color: var(--dim); font-family: 'JetBrains Mono', monospace; }
+  .lp-note { font-size: 14px; color: var(--muted); line-height: 1.65; }
+  .signal-ok { font-size: 14px; color: #2d6a4f; }
+
+  /* Connector */
+  .flow-connector { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 12px; gap: 10px; min-width: 176px; }
+  .connector-line { width: 1px; height: 16px; background: var(--border); }
+  .connector-arrow { font-size: 18px; color: var(--muted); }
+  .flow-connector.absent .connector-arrow { color: var(--border); }
+
+  /* Gap block */
+  .gap-block { border: 1px solid; border-radius: 10px; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; background: #fef9f8; width: 100%; }
+  .tl-col { display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; padding-top: 2px; }
+  .tl-dot { width: 10px; height: 10px; border-radius: 50%; opacity: 0.15; }
+  .tl-dot.on { opacity: 1; }
+  .tl-red { background: #ef4444; }
+  .tl-amber { background: #f59e0b; }
+  .tl-green { background: #22c55e; }
+  .gap-details { flex: 1; }
+  .gap-label { font-size: 12px; font-weight: 800; margin-bottom: 5px; }
+  .gap-levels { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 6px; }
+  .gap-fix { font-size: 13px; color: var(--dim); line-height: 1.55; font-style: italic; }
+
+  /* ══════════════════════════════════════════
+     FIXED PATH — Readable light design
+  ══════════════════════════════════════════ */
+
+  .fixed-flow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin-bottom: 16px; }
+
+  .fixed-ad-card {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .fixed-lp-card {
+    background: #ffffff;
+    border: 1px solid #86efac;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .fixed-card-label { display: flex; align-items: center; gap: 8px; }
+  .fixed-platform-tag { background: #dcfce7; border: 1px solid #86efac; border-radius: 4px; padding: 2px 8px; font-size: 10px; font-weight: 700; color: #15803d; letter-spacing: 0.08em; text-transform: uppercase; }
+  .fixed-action-tag { background: #15803d; color: #ffffff; border-radius: 4px; padding: 2px 8px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .fixed-awareness-badge { display: flex; align-items: center; gap: 10px; border: 1px solid #86efac; border-radius: 8px; padding: 8px 12px; background: #dcfce7; }
+  .fixed-aw-pip-filled { width: 10px; height: 10px; border-radius: 2px; background: #15803d; flex-shrink: 0; }
+  .fixed-aw-pip-empty { width: 10px; height: 10px; border-radius: 2px; background: #bbf7d0; flex-shrink: 0; }
+  .fixed-aw-label { font-size: 11.5px; font-weight: 700; color: #14532d; }
+
+  .fixed-headline { font-size: 16px; font-weight: 700; color: #14532d; line-height: 1.4; }
+  .fixed-body { font-size: 14px; color: #374151; line-height: 1.7; }
+
+  .fixed-cta-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .fixed-cta-btn { background: #15803d; color: #ffffff; border-radius: 6px; padding: 6px 14px; font-size: 12px; font-weight: 700; }
+  .fixed-dest { font-size: 11px; color: #6b7280; font-family: 'JetBrains Mono', monospace; }
+
+  .match-badge { display: inline-flex; align-items: center; gap: 6px; background: #dcfce7; border: 1px solid #86efac; border-radius: 6px; padding: 6px 12px; font-size: 13px; font-weight: 700; color: #15803d; }
+
+  /* LP card elements */
+  .lp-card-label { display: flex; align-items: center; gap: 8px; }
+  .lp-card-url { font-size: 11.5px; color: #6b7280; font-family: 'JetBrains Mono', monospace; }
+
+  .lp-preview-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 62.5%; /* matches 1440×900 aspect ratio */
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+  }
+
+  .lp-preview-iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 1440px;
+    height: 900px;
+    transform-origin: top left;
+    border: none;
+    pointer-events: none;
+  }
+
+  .lp-view-btn {
+    display: inline-block;
+    font-size: 12px; color: #15803d; font-weight: 700;
+    text-decoration: none; padding: 6px 14px;
+    border: 1px solid #86efac; border-radius: 6px;
+    background: #f0fdf4;
+    transition: background 0.2s;
+  }
+  .lp-view-btn:hover { background: #dcfce7; }
+
+  /* Absent notice */
+  .absent-lp { opacity: 0.5; }
+  .absent-notice { display: flex; gap: 12px; align-items: flex-start; background: #f9f8f6; border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-size: 14px; color: var(--dim); line-height: 1.6; }
+  .absent-icon { font-size: 22px; color: var(--muted); flex-shrink: 0; }
+
+  /* ── Delta bar ── */
+  .delta-bar { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px; padding: 14px 18px; margin-top: 8px; }
+  .delta-bar-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #15803d; white-space: nowrap; }
+  .delta-scores { display: flex; gap: 20px; flex: 1; flex-wrap: wrap; }
+  .delta-score-item { display: flex; align-items: center; gap: 8px; }
+  .delta-before { font-size: 22px; font-weight: 800; color: #c0392b; line-height: 1; }
+  .delta-arr { font-size: 16px; color: #15803d; }
+  .delta-after { font-size: 22px; font-weight: 800; color: #15803d; line-height: 1; }
+  .delta-metric { font-size: 10px; color: var(--dim); font-weight: 700; letter-spacing: 0.06em; }
+  .delta-tag { font-size: 11px; color: #15803d; font-weight: 600; }
+
+  /* ── Footer ── */
+  .footer { text-align: center; font-size: 12px; color: var(--muted); padding-top: 20px; }
+
+  /* ── Responsive ── */
+  @media (max-width: 720px) {
+    .broken-flow, .fixed-flow { grid-template-columns: 1fr; }
+    .flow-connector { flex-direction: row; min-width: auto; padding: 12px 0; }
+    .connector-line { width: 20px; height: 1px; }
+    .stat-bar { grid-template-columns: 1fr 1fr; }
+    .stat-cell { border-right: none; border-bottom: 1px solid var(--border); }
+    .title-row { flex-direction: column; align-items: flex-start; }
+    .company-name { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="breadcrumb">Ad Audit Tool · Journey Navigator · Paid Media Intelligence</div>
+    <div class="title-row">
+      <div>
+        <div class="title-main">Ad-to-LP Journey Map</div>
+        <div class="company-name">Monzo</div>
+      </div>
+      <div class="header-right">
+        Analysis: 2026-05-28<br>
+        4 ads mapped &nbsp;·&nbsp; 1 absent platform<br>
+        Platforms: Meta · LinkedIn
+      </div>
+    </div>
+    <div class="stat-bar">
+      <div class="stat-cell">
+        <div class="stat-num amber">1.7</div>
+        <div class="stat-lbl">Avg Steps Ahead of Audience</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num red">3</div>
+        <div class="stat-lbl">Biggest Single Mismatch (steps)</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num red">1</div>
+        <div class="stat-lbl">Platforms with Zero Spend</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">3</div>
+        <div class="stat-lbl">Active Ad Variants Mapped</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Choke point -->
+  <div class="section">
+    <div class="section-header">Primary Choke Point</div>
+    <div class="choke-box">
+      <div class="choke-label">Why the funnel is leaking</div>
+      <div class="choke-text">
+        <strong>Every ad sends people to the wrong page.</strong>
+        Someone clicks an ad written for a new customer. They land on a page built for someone already comparing plans. They leave.
+        Not because the product is wrong — because the ad and the page are talking to different people.
+      </div>
+    </div>
+  </div>
+
+  <!-- Message match summary table -->
+  <div class="section">
+    <div class="section-header">Message Match Summary — All Ad Pairs</div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+      <table class="gap-table">
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Audience</th>
+            <th>Ad Message</th>
+            <th>Page Message</th>
+            <th>Gap</th>
+            <th>Match Score</th>
+            <th>Fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Meta</td>
+            <td>Legacy Bank Leaver</td>
+            <td><span class="level-chip" style="background:#f0fdf4;color:#059669;border-color:#059669">Ready to buy</span></td>
+            <td><span class="level-chip" style="background:#fffbeb;color:#d97706;border-color:#d97706">Problem aware</span></td>
+            <td><span style="color:#ef4444;font-weight:700;">3 steps</span></td>
+            <td><span style="color:#22c55e;font-weight:700;">8/10</span></td>
+            <td style="color:#64748b;font-size:12px">Ad targets someone ready to buy. Page talks to someone who hasn't decided. Needs its own page.</td>
+          </tr>
+          <tr>
+            <td>Meta</td>
+            <td>SME Founder</td>
+            <td><span class="level-chip" style="background:#eff6ff;color:#0284c7;border-color:#0284c7">Comparing options</span></td>
+            <td><span class="level-chip" style="background:#fffbeb;color:#d97706;border-color:#d97706">Problem aware</span></td>
+            <td><span style="color:#ef4444;font-weight:700;">2 steps</span></td>
+            <td><span style="color:#22c55e;font-weight:700;">8.5/10</span></td>
+            <td style="color:#64748b;font-size:12px">Ad targets someone comparing banks. Page talks to someone who hasn't decided. Needs its own page.</td>
+          </tr>
+          <tr>
+            <td>Meta</td>
+            <td>Abroad Spender</td>
+            <td><span class="level-chip" style="background:#fefce8;color:#b45309;border-color:#b45309">Looking for answers</span></td>
+            <td><span class="level-chip" style="background:#fefce8;color:#b45309;border-color:#b45309">Looking for answers</span></td>
+            <td><span style="color:#22c55e;font-weight:700;">+0</span></td>
+            <td><span style="color:#22c55e;font-weight:700;">8/10</span></td>
+            <td style="color:#64748b;font-size:12px">Well aligned. Monitor performance and test incrementally.</td>
+          </tr>
+          <tr>
+            <td>LinkedIn</td>
+            <td>SME Founder</td>
+            <td><span class="level-chip" style="background:#f5f3f0;color:#374151;border-color:#9ca3af">ABSENT</span></td>
+            <td><span class="level-chip" style="background:#fffbeb;color:#d97706;border-color:#d97706">Problem aware</span></td>
+            <td><span style="color:#374151;font-weight:700;">N/A</span></td>
+            <td><span style="color:#22c55e;font-weight:700;">8.5/10</span></td>
+            <td style="color:#64748b;font-size:12px">Launch this platform</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Journey rows -->
+  <div class="section">
+    <div class="section-header">Ad-by-Ad Journey Map</div>
+
+    <!-- ═══ JOURNEY 1 — monzo-meta-001 ═══ -->
+    <div class="journey-row">
+      <div class="journey-row-header">
+        <div class="journey-id">monzo-meta-001</div>
+        <div class="journey-segment">Legacy Bank Leaver</div>
+        <div class="status-badge">LEAK</div>
+      </div>
+      <div class="issues-list">
+        <div class="issue-item"><span class="issue-dot">▸</span>Volume social proof shown to people who haven't decided to leave their bank yet</div>
+        <div class="issue-item"><span class="issue-dot">▸</span>'And we have room for you too!' sounds like an airline filling seats — actively damages brand authority</div>
+        <div class="issue-item"><span class="issue-dot">▸</span>No pain named. No fee mentioned. No FSCS. No contrast with legacy bank.</div>
+        <div class="issue-item"><span class="issue-dot">▸</span>'Easy banking' is a category claim every bank makes — zero differentiation</div>
+        <div class="issue-item"><span class="issue-dot">▸</span>Near-identical variant running as Ad 15 and Ad 16 — budget dilution with no learning signal</div>
+      </div>
+
+      <div class="path-header broken">
+        <span class="path-dot broken"></span>
+        Current State — Broken Path
+      </div>
+      <div class="broken-flow">
+        <div class="journey-card">
+          <div class="card-label" style="color:#94a3b8"><span class="platform-tag">Meta</span></div>
+          <div class="awareness-badge" style="background:#f0fdf4;border-color:#059669;color:#059669">
+            <div class="aw-pips">
+              <div class="aw-pip" style="background:#059669"></div><div class="aw-pip" style="background:#059669"></div><div class="aw-pip" style="background:#059669"></div><div class="aw-pip" style="background:#059669"></div><div class="aw-pip" style="background:#059669"></div>
+            </div>
+            <span class="aw-label">Ready to buy</span>
+          </div>
+          <div class="ad-headline">14 million people bank with Monzo – and we have room for you too!</div>
+          <div class="ad-footer">
+            <span class="ad-cta-tag">Sign up to Monzo</span>
+            <span class="ad-dest">monzo.com</span>
+          </div>
+          <div class="score-row">
+            <div class="score-item"><span class="score-val" style="color:#94a3b8">—</span><span class="score-lbl">Scroll</span></div>
+            <div class="score-item"><span class="score-val" style="color:#94a3b8">—</span><span class="score-lbl">Person</span></div>
+            <div class="score-item"><span class="score-val" style="color:#94a3b8">—</span><span class="score-lbl">Action</span></div>
+            <div class="score-item"><span class="score-val" style="color:#ef4444">2.3</span><span class="score-lbl">Score</span></div>
+          </div>
+        </div>
+        <div class="flow-connector">
+          <div class="connector-line"></div>
+          <div class="connector-arrow">→</div>
+          <div class="gap-block" style="border-color:#ef4444">
+            <div class="tl-col">
+              <div class="tl-dot tl-red on"></div>
+              <div class="tl-dot tl-amber"></div>
+              <div class="tl-dot tl-green"></div>
+            </div>
+            <div class="gap-details">
+              <div class="gap-label" style="color:#ef4444">3 Steps Too Far</div>
+              <div class="gap-levels">Ad talks to someone <strong style="color:#059669">ready to buy</strong> → Page talks to someone <strong style="color:#d97706">who hasn't decided yet</strong></div>
+              <div class="gap-fix">The ad and the page are talking to different people. They need separate landing pages.</div>
+            </div>
+          </div>
+        </div>
+        <div class="journey-card">
+          <div class="card-label" style="color:#94a3b8"><span class="lp-tag">Landing Page</span></div>
+          <div class="awareness-badge" style="background:#fffbeb;border-color:#d97706;color:#d97706">
+            <div class="aw-pips">
+              <div class="aw-pip" style="background:#d97706"></div><div class="aw-pip" style="background:#d97706"></div><div class="aw-pip"></div><div class="aw-pip"></div><div class="aw-pip"></div>
+            </div>
+            <span class="aw-label">Problem aware</span>
+          </div>
+          <div class="lp-url">monzo.com/switcher</div>
+          <div class="lp-note">See full audit for landing page analysis.</div>
+          <div class="signal-ok">✓ Awareness-appropriate destination</div>
+        </div>
+      </div>
+
+      <div class="path-header fixed">
+        <span class="path-dot fixed"></span>
+        What We Built — Fixed Path
+      </div>
+      <div class="fixed-flow">
+        <div class="fixed-ad-card">
+          <div class="fixed-card-label">
+            <span class="fixed-platform-tag">Meta</span>
+            <span class="fixed-action-tag">REWRITE</span>
+          </div>
+          <div class="fixed-awareness-badge">
+            <div class="aw-pips">
+              <div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-empty"></div><div class="fixed-aw-pip-empty"></div>
+            </div>
+            <span class="fixed-aw-label">Looking for answers</span>
+          </div>
+          <div class="fixed-headline">Your Barclays charged £14.95 last month abroad. Monzo charged £0.</div>
+          <div class="fixed-body">Barclays, HSBC, NatWest — they all charge between 2.75% and 2.99% every time you spend abroad. On £500 in Lisbon, that's £14.95 disappearing with no warning. Monzo passes the rate straight to you.</div>
+          <div class="fixed-cta-row">
+            <span class="fixed-cta-btn">See What Your Bank Charges</span>
+            <span class="fixed-dest">monzo.com/switcher</span>
+          </div>
+          <div class="match-badge">✓ Match score: 8/10 — ad and page talk to the same person</div>
+        </div>
+        <div class="fixed-lp-card">
+          <div class="lp-card-label">
+            <span class="fixed-platform-tag">Landing Page</span>
+            <span class="fixed-action-tag">BUILT</span>
+          </div>
+          <div class="fixed-awareness-badge">
+            <div class="aw-pips">
+              <div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-empty"></div><div class="fixed-aw-pip-empty"></div>
+            </div>
+            <span class="fixed-aw-label">Looking for answers</span>
+          </div>
+          <div class="lp-card-url">monzo-lp-switcher.html</div>
+          <div class="lp-preview-wrap">
+            <iframe class="lp-preview-iframe" src="monzo-lp-switcher.html" title="Switcher LP preview" loading="lazy"></iframe>
+          </div>
+          <a class="lp-view-btn" href="monzo-lp-switcher.html" target="_blank">View Full Landing Page →</a>
+        </div>
+      </div>
+      <div class="delta-bar">
+        <div class="delta-bar-label">Score Change</div>
+        <div class="delta-scores">
+          <div class="delta-score-item">
+            <span class="delta-before">2.3</span>
+            <span class="delta-arr">→</span>
+            <span class="delta-after">8.0</span>
+            <span class="delta-metric">/ 10</span>
+          </div>
+        </div>
+        <div class="delta-tag">Strong alignment achieved</div>
+      </div>
+    </div>
+
+    <!-- ═══ JOURNEY 2 — monzo-meta-002 ═══ -->
+    <div class="journey-row">
+      <div class="journey-row-header">
+        <div class="journey-id">monzo-meta-002</div>
+        <div class="journey-segment">SME Founder</div>
+        <div class="status-badge">LEAK</div>
+      </div>
+      <div class="issues-list">
+        <div class="issue-item"><span class="issue-dot">▸</span>Volume social proof without context — 800k means nothing to someone who hasn't decided to switch</div>
+        <div class="issue-item"><span class="issue-dot">▸</span>No pain named: the 3-week HSBC onboarding wait is the #1 business founder pain — never mentioned</div>
+        <div class="issue-item"><span class="issue-dot">▸</span>No FSCS mention — Tide is a direct competitor without FSCS; Monzo ignores this advantage</div>
+        <div class="issue-item"><span class="issue-dot">▸</span>No specific feature named — zero differentiation from Starling or Tide</div>
+        <div class="issue-item"><span class="issue-dot">▸</span>CTA 'Sign Up' is low-commitment but the copy earns zero trust for even low-commitment action</div>
+      </div>
+
+      <div class="path-header broken">
+        <span class="path-dot broken"></span>
+        Current State — Broken Path
+      </div>
+      <div class="broken-flow">
+        <div class="journey-card">
+          <div class="card-label" style="color:#94a3b8"><span class="platform-tag">Meta</span></div>
+          <div class="awareness-badge" style="background:#eff6ff;border-color:#0284c7;color:#0284c7">
+            <div class="aw-pips">
+              <div class="aw-pip" style="background:#0284c7"></div><div class="aw-pip" style="background:#0284c7"></div><div class="aw-pip" style="background:#0284c7"></div><div class="aw-pip" style="background:#0284c7"></div><div class="aw-pip"></div>
+            </div>
+            <span class="aw-label">Comparing options</span>
+          </div>
+          <div class="ad-headline">Switch to Monzo Business and join the 800,000 other UK businesses already banking with us.</div>
+          <div class="ad-footer">
+            <span class="ad-cta-tag">Apply in minutes</span>
+            <span class="ad-dest">monzo.com/business</span>
+          </div>
+          <div class="score-row">
+            <div class="score-item"><span class="score-val" style="color:#94a3b8">—</span><span class="score-lbl">Scroll</span></div>
+            <div class="score-item"><span class="score-val" style="color:#94a3b8">—</span><span class="score-lbl">Person</span></div>
+            <div class="score-item"><span class="score-val" style="color:#94a3b8">—</span><span class="score-lbl">Action</span></div>
+            <div class="score-item"><span class="score-val" style="color:#ef4444">2.7</span><span class="score-lbl">Score</span></div>
+          </div>
+        </div>
+        <div class="flow-connector">
+          <div class="connector-line"></div>
+          <div class="connector-arrow">→</div>
+          <div class="gap-block" style="border-color:#ef4444">
+            <div class="tl-col">
+              <div class="tl-dot tl-red on"></div>
+              <div class="tl-dot tl-amber"></div>
+              <div class="tl-dot tl-green"></div>
+            </div>
+            <div class="gap-details">
+              <div class="gap-label" style="color:#ef4444">2 Steps Too Far</div>
+              <div class="gap-levels">Ad talks to someone <strong style="color:#0284c7">comparing banks</strong> → Page talks to someone <strong style="color:#d97706">who hasn't decided yet</strong></div>
+              <div class="gap-fix">The ad and the page are talking to different people. They need separate landing pages.</div>
+            </div>
+          </div>
+        </div>
+        <div class="journey-card">
+          <div class="card-label" style="color:#94a3b8"><span class="lp-tag">Landing Page</span></div>
+          <div class="awareness-badge" style="background:#fffbeb;border-color:#d97706;color:#d97706">
+            <div class="aw-pips">
+              <div class="aw-pip" style="background:#d97706"></div><div class="aw-pip" style="background:#d97706"></div><div class="aw-pip"></div><div class="aw-pip"></div><div class="aw-pip"></div>
+            </div>
+            <span class="aw-label">Problem aware</span>
+          </div>
+          <div class="lp-url">monzo.com/business</div>
+          <div class="lp-note">See full audit for landing page analysis.</div>
+          <div class="signal-ok">✓ Awareness-appropriate destination</div>
+        </div>
+      </div>
+
+      <div class="path-header fixed">
+        <span class="path-dot fixed"></span>
+        What We Built — Fixed Path
+      </div>
+      <div class="fixed-flow">
+        <div class="fixed-ad-card">
+          <div class="fixed-card-label">
+            <span class="fixed-platform-tag">Meta</span>
+            <span class="fixed-action-tag">REWRITE</span>
+          </div>
+          <div class="fixed-awareness-badge">
+            <div class="aw-pips">
+              <div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-empty"></div><div class="fixed-aw-pip-empty"></div>
+            </div>
+            <span class="fixed-aw-label">Looking for answers</span>
+          </div>
+          <div class="fixed-headline">HSBC took 3 weeks to open your business account. Monzo takes one afternoon.</div>
+          <div class="fixed-body">UK business banking hasn't changed in 20 years. You apply. They process it. They send a letter. You wait. Sometimes 3 weeks, sometimes 5 — while your business can't invoice. Monzo opens in one afternoon. No letter. No branch.</div>
+          <div class="fixed-cta-row">
+            <span class="fixed-cta-btn">Open in Minutes — It's Free</span>
+            <span class="fixed-dest">monzo.com/business</span>
+          </div>
+          <div class="match-badge">✓ Match score: 8.5/10 — ad and page talk to the same person</div>
+        </div>
+        <div class="fixed-lp-card">
+          <div class="lp-card-label">
+            <span class="fixed-platform-tag">Landing Page</span>
+            <span class="fixed-action-tag">BUILT</span>
+          </div>
+          <div class="fixed-awareness-badge">
+            <div class="aw-pips">
+              <div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-empty"></div><div class="fixed-aw-pip-empty"></div>
+            </div>
+            <span class="fixed-aw-label">Looking for answers</span>
+          </div>
+          <div class="lp-card-url">monzo-lp-business.html</div>
+          <div class="lp-preview-wrap">
+            <iframe class="lp-preview-iframe" src="monzo-lp-business.html" title="Business LP preview" loading="lazy"></iframe>
+          </div>
+          <a class="lp-view-btn" href="monzo-lp-business.html" target="_blank">View Full Landing Page →</a>
+        </div>
+      </div>
+      <div class="delta-bar">
+        <div class="delta-bar-label">Score Change</div>
+        <div class="delta-scores">
+          <div class="delta-score-item">
+            <span class="delta-before">2.7</span>
+            <span class="delta-arr">→</span>
+            <span class="delta-after">8.5</span>
+            <span class="delta-metric">/ 10</span>
+          </div>
+        </div>
+        <div class="delta-tag">Strong alignment achieved</div>
+      </div>
+    </div>
+
+    <!-- ═══ JOURNEY 3 — monzo-meta-003 ═══ -->
+    <div class="journey-row">
+      <div class="journey-row-header">
+        <div class="journey-id">monzo-meta-003</div>
+        <div class="journey-segment">Abroad Spender</div>
+        <div class="status-badge">LEAK</div>
+      </div>
+      <div class="issues-list">
+        <div class="issue-item"><span class="issue-dot">▸</span>No contrast number — 'no fees' means nothing without 'your current card charges X%'</div>
+        <div class="issue-item"><span class="issue-dot">▸</span>No FSCS bridge — Wise has no FSCS; Revolut's is new; this is a real differentiator vs travel alternatives</div>
+        <div class="issue-item"><span class="issue-dot">▸</span>Landing page likely dumps to main sign-up page, not a travel-specific page</div>
+        <div class="issue-item"><span class="issue-dot">▸</span>No ATM policy mentioned — £200/month fee-free is a common question; silence creates doubt</div>
+        <div class="issue-item"><span class="issue-dot">▸</span>'Sneaky fees' names the villain but doesn't name the crime — what's the typical charge?</div>
+      </div>
+
+      <div class="path-header broken">
+        <span class="path-dot broken"></span>
+        Current State — Broken Path
+      </div>
+      <div class="broken-flow">
+        <div class="journey-card">
+          <div class="card-label" style="color:#94a3b8"><span class="platform-tag">Meta</span></div>
+          <div class="awareness-badge" style="background:#fefce8;border-color:#b45309;color:#b45309">
+            <div class="aw-pips">
+              <div class="aw-pip" style="background:#b45309"></div><div class="aw-pip" style="background:#b45309"></div><div class="aw-pip" style="background:#b45309"></div><div class="aw-pip"></div><div class="aw-pip"></div>
+            </div>
+            <span class="aw-label">Looking for answers</span>
+          </div>
+          <div class="ad-headline">Spend abroad with no fees.</div>
+          <div class="ad-footer">
+            <span class="ad-cta-tag">Sign up to Monzo</span>
+            <span class="ad-dest">monzo.com/travel</span>
+          </div>
+          <div class="score-row">
+            <div class="score-item"><span class="score-val" style="color:#94a3b8">—</span><span class="score-lbl">Scroll</span></div>
+            <div class="score-item"><span class="score-val" style="color:#94a3b8">—</span><span class="score-lbl">Person</span></div>
+            <div class="score-item"><span class="score-val" style="color:#94a3b8">—</span><span class="score-lbl">Action</span></div>
+            <div class="score-item"><span class="score-val" style="color:#f59e0b">5.7</span><span class="score-lbl">Score</span></div>
+          </div>
+        </div>
+        <div class="flow-connector">
+          <div class="connector-line"></div>
+          <div class="connector-arrow">→</div>
+          <div class="gap-block" style="border-color:#22c55e;background:#f0fdf4">
+            <div class="tl-col">
+              <div class="tl-dot tl-red"></div>
+              <div class="tl-dot tl-amber"></div>
+              <div class="tl-dot tl-green on"></div>
+            </div>
+            <div class="gap-details">
+              <div class="gap-label" style="color:#22c55e">Aligned</div>
+              <div class="gap-levels">Ad talks to someone <strong style="color:#b45309">looking for answers</strong> → Page talks to someone <strong style="color:#b45309">looking for answers</strong></div>
+              <div class="gap-fix">Well aligned. Monitor performance and test incrementally.</div>
+            </div>
+          </div>
+        </div>
+        <div class="journey-card">
+          <div class="card-label" style="color:#94a3b8"><span class="lp-tag">Landing Page</span></div>
+          <div class="awareness-badge" style="background:#fefce8;border-color:#b45309;color:#b45309">
+            <div class="aw-pips">
+              <div class="aw-pip" style="background:#b45309"></div><div class="aw-pip" style="background:#b45309"></div><div class="aw-pip" style="background:#b45309"></div><div class="aw-pip"></div><div class="aw-pip"></div>
+            </div>
+            <span class="aw-label">Looking for answers</span>
+          </div>
+          <div class="lp-url">monzo.com/travel</div>
+          <div class="lp-note">See full audit for landing page analysis.</div>
+          <div class="signal-ok">✓ Awareness-appropriate destination</div>
+        </div>
+      </div>
+
+      <div class="path-header fixed">
+        <span class="path-dot fixed"></span>
+        What We Built — Fixed Path
+      </div>
+      <div class="fixed-flow">
+        <div class="fixed-ad-card">
+          <div class="fixed-card-label">
+            <span class="fixed-platform-tag">Meta</span>
+            <span class="fixed-action-tag">REWRITE</span>
+          </div>
+          <div class="fixed-awareness-badge">
+            <div class="aw-pips">
+              <div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-empty"></div>
+            </div>
+            <span class="fixed-aw-label">Comparing options</span>
+          </div>
+          <div class="fixed-headline">Your Barclays card cost £14.95 in Barcelona. Your Monzo card cost £0.</div>
+          <div class="fixed-body">Barclays, HSBC, NatWest — they charge between 2.75% and 2.99% every time you pay in a foreign currency. On a £500 meal and hotel in Lisbon: £14.95 gone. No notification. Monzo charges nothing and tells you exactly what you spent.</div>
+          <div class="fixed-cta-row">
+            <span class="fixed-cta-btn">Switch Before Your Next Trip</span>
+            <span class="fixed-dest">monzo.com/travel</span>
+          </div>
+          <div class="match-badge">✓ Match score: 8/10 — ad and page talk to the same person</div>
+        </div>
+        <div class="fixed-lp-card">
+          <div class="lp-card-label">
+            <span class="fixed-platform-tag">Landing Page</span>
+            <span class="fixed-action-tag">BUILT</span>
+          </div>
+          <div class="fixed-awareness-badge">
+            <div class="aw-pips">
+              <div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-empty"></div>
+            </div>
+            <span class="fixed-aw-label">Comparing options</span>
+          </div>
+          <div class="lp-card-url">monzo-lp-travel.html</div>
+          <div class="lp-preview-wrap">
+            <iframe class="lp-preview-iframe" src="monzo-lp-travel.html" title="Travel LP preview" loading="lazy"></iframe>
+          </div>
+          <a class="lp-view-btn" href="monzo-lp-travel.html" target="_blank">View Full Landing Page →</a>
+        </div>
+      </div>
+      <div class="delta-bar">
+        <div class="delta-bar-label">Score Change</div>
+        <div class="delta-scores">
+          <div class="delta-score-item">
+            <span class="delta-before">5.7</span>
+            <span class="delta-arr">→</span>
+            <span class="delta-after">8.0</span>
+            <span class="delta-metric">/ 10</span>
+          </div>
+        </div>
+        <div class="delta-tag">Strong alignment achieved</div>
+      </div>
+    </div>
+
+    <!-- ═══ JOURNEY 4 — linkedin-absent-001 ═══ -->
+    <div class="journey-row">
+      <div class="journey-row-header">
+        <div class="journey-id">linkedin-absent-001</div>
+        <div class="journey-segment">LinkedIn — Not Running</div>
+        <div class="status-badge">LEAK</div>
+      </div>
+      <div class="issues-list">
+        <div class="issue-item"><span class="issue-dot">▸</span>Zero LinkedIn ads despite 800,000 business customers</div>
+        <div class="issue-item"><span class="issue-dot">▸</span>B2B segment (SME founders, freelancers) is LinkedIn's core audience</div>
+        <div class="issue-item"><span class="issue-dot">▸</span>Competitors including Starling and Tide are active on LinkedIn</div>
+        <div class="issue-item"><span class="issue-dot">▸</span>No retargeting available for website visitors from LinkedIn traffic</div>
+      </div>
+
+      <div class="path-header broken">
+        <span class="path-dot broken"></span>
+        Current State — Broken Path
+      </div>
+      <div class="broken-flow">
+        <div class="journey-card">
+          <div class="card-label" style="color:#475569">
+            <span class="platform-tag">LinkedIn</span>
+            <span class="absent-tag">NOT RUNNING</span>
+          </div>
+          <div class="awareness-badge" style="background:#f5f3f0;border-color:#9ca3af;color:#374151">
+            <div class="aw-pips">
+              <div class="aw-pip"></div><div class="aw-pip"></div><div class="aw-pip"></div><div class="aw-pip"></div><div class="aw-pip"></div>
+            </div>
+            <span class="aw-label">Not running</span>
+          </div>
+          <div class="absent-notice">
+            <div class="absent-icon">∅</div>
+            <div>Zero LinkedIn ad spend.<br>Competitors are running here.</div>
+          </div>
+        </div>
+        <div class="flow-connector absent">
+          <div class="connector-line"></div>
+          <div class="connector-arrow">→</div>
+          <div class="gap-block" style="border-color:#9ca3af;background:#f9f8f6">
+            <div class="gap-details">
+              <div class="gap-label" style="color:#6b7280">N/A — Not Running</div>
+              <div class="gap-fix">Launch this platform. Zero spend, zero presence.</div>
+            </div>
+          </div>
+        </div>
+        <div class="journey-card absent-lp">
+          <div class="card-label" style="color:#475569"><span class="lp-tag">Landing Page</span></div>
+          <div class="absent-notice">
+            <div class="absent-icon">∅</div>
+            <div>No ads running.<br>No traffic. No landing page.</div>
+          </div>
+          <div class="lp-note" style="color:#6b7280">Recommended: monzo.com/business</div>
+        </div>
+      </div>
+
+      <div class="path-header fixed">
+        <span class="path-dot fixed"></span>
+        What We Built — Fixed Path
+      </div>
+      <div class="fixed-flow">
+        <div class="fixed-ad-card">
+          <div class="fixed-card-label">
+            <span class="fixed-platform-tag">LinkedIn</span>
+            <span class="fixed-action-tag">NEW LAUNCH</span>
+          </div>
+          <div class="fixed-awareness-badge">
+            <div class="aw-pips">
+              <div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-empty"></div><div class="fixed-aw-pip-empty"></div>
+            </div>
+            <span class="fixed-aw-label">Looking for answers</span>
+          </div>
+          <div class="fixed-headline">HSBC took 3 weeks to open your business account. Monzo takes one afternoon.</div>
+          <div class="fixed-body">Written for UK SME founders on LinkedIn — where Starling and Tide are already running. Targets the 3-week wait pain point that every business owner recognises. FSCS-protected, unlike Tide.</div>
+          <div class="fixed-cta-row">
+            <span class="fixed-cta-btn">Open in Minutes — It's Free</span>
+            <span class="fixed-dest">monzo.com/business</span>
+          </div>
+          <div class="match-badge">✓ Match score: 8.5/10 — ad and page talk to the same person</div>
+        </div>
+        <div class="fixed-lp-card">
+          <div class="lp-card-label">
+            <span class="fixed-platform-tag">Landing Page</span>
+            <span class="fixed-action-tag">BUILT</span>
+          </div>
+          <div class="fixed-awareness-badge">
+            <div class="aw-pips">
+              <div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-filled"></div><div class="fixed-aw-pip-empty"></div><div class="fixed-aw-pip-empty"></div>
+            </div>
+            <span class="fixed-aw-label">Looking for answers</span>
+          </div>
+          <div class="lp-card-url">monzo-lp-business.html</div>
+          <div class="lp-preview-wrap">
+            <iframe class="lp-preview-iframe" src="monzo-lp-business.html" title="Business LP preview" loading="lazy"></iframe>
+          </div>
+          <a class="lp-view-btn" href="monzo-lp-business.html" target="_blank">View Full Landing Page →</a>
+        </div>
+      </div>
+      <div class="delta-bar">
+        <div class="delta-bar-label">Score Change</div>
+        <div class="delta-scores">
+          <div class="delta-score-item">
+            <span class="delta-before">0</span>
+            <span class="delta-arr">→</span>
+            <span class="delta-after">8.5</span>
+            <span class="delta-metric">/ 10</span>
+          </div>
+        </div>
+        <div class="delta-tag">Strong alignment achieved</div>
+      </div>
+    </div>
+
+  </div><!-- /section -->
+
+  <div class="footer">
+    Strategy &amp; GTM research by Jean Mundabi Fala &nbsp;·&nbsp; jeanmundabi@gmail.com
+  </div>
+
+</div>
+
+<script>
+  function scaleIframes() {
+    document.querySelectorAll('.lp-preview-wrap').forEach(function(wrap) {
+      var scale = wrap.offsetWidth / 1440;
+      var iframe = wrap.querySelector('.lp-preview-iframe');
+      if (iframe) iframe.style.transform = 'scale(' + scale + ')';
+    });
+  }
+  document.addEventListener('DOMContentLoaded', scaleIframes);
+  window.addEventListener('resize', scaleIframes);
+  scaleIframes();
+</script>
+</body>
+</html>

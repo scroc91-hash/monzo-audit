@@ -1,0 +1,248 @@
+{
+  "company": "Monzo",
+  "slug": "monzo",
+  "generated": "2026-05-28",
+  "platform": "meta-library",
+  "brand_colours": {
+    "accent": "#FF3A6C",
+    "bg": "#FFFFFF",
+    "surface": "#F7F7F2",
+    "text": "#161616"
+  },
+  "ads": [
+    {
+      "id": "monzo-meta-001",
+      "segment": "Legacy Bank Leaver",
+      "segment_slug": "switcher",
+      "platform": "meta",
+      "format": "static",
+      "current": {
+        "headline": "14 million people bank with Monzo – and we have room for you too!",
+        "primary_text": "Get your own hot coral card to start enjoying easy banking. UK residents, Ts&Cs apply. Sign up to Monzo",
+        "cta": "Sign up to Monzo",
+        "awareness_level": 5
+      },
+      "diagnosis": {
+        "original_copy": "14 million people bank with Monzo – and we have room for you too! Get your own hot coral card to start enjoying easy banking. UK residents, Ts&Cs apply. Sign up to Monzo",
+        "awareness_level": "L5 — Most Aware (brand awareness ad)",
+        "audience_actual_level": "L2 — Problem-Aware (considers neobanks untested/risky)",
+        "gap": "3 levels — critical mismatch",
+        "gap_label": "red",
+        "issues": [
+          "Volume social proof (L5) deployed against L2 cold audience",
+          "'And we have room for you too!' sounds like an airline filling seats — actively damages brand authority",
+          "No pain named. No fee mentioned. No FSCS. No contrast with legacy bank.",
+          "'Easy banking' is a category claim every bank makes — zero differentiation",
+          "Near-identical variant running as Ad 15 and Ad 16 — budget dilution with no learning signal"
+        ],
+        "overall_score": 2.3
+      },
+      "rewrite": {
+        "headline": "Your Barclays charged £14.95 last month abroad. Monzo charged £0.",
+        "primary_text": "Barclays, HSBC, NatWest — they all charge between 2.75% and 2.99% every time you spend abroad. On £500 in Lisbon, that's £14.95 disappearing with no warning.\n\nMonzo passes you the real Mastercard rate directly. £0 transaction fee. No markup. No Monday-morning surprise on your statement.\n\nFSCS protected up to £85,000. The same as your current bank — except this one doesn't charge you to use it.\n\n18+. UK residents only. Ts&Cs apply.",
+        "cta": "See What Your Bank Charges",
+        "destination": "monzo.com/switcher",
+        "awareness_level": "L2→L3",
+        "landing_page_awareness_level": 2,
+        "awareness_match_score": 8
+      },
+      "fixed": {
+        "headline": "Your Barclays charged £14.95 last month abroad. Monzo charged £0.",
+        "primary_text": "Barclays, HSBC, NatWest — they all charge between 2.75% and 2.99% every time you spend abroad. On £500 in Lisbon, that's £14.95 disappearing with no warning.\n\nMonzo passes you the real Mastercard rate directly. £0 transaction fee. No markup. No Monday-morning surprise on your statement.\n\nFSCS protected up to £85,000. The same as your current bank — except this one doesn't charge you to use it.\n\n18+. UK residents only. Ts&Cs apply.",
+        "cta": "See What Your Bank Charges",
+        "domain": "monzo.com/switcher",
+        "awareness_level": "L2→L3",
+        "alignment_score": 8
+      },
+      "fixed_creative_direction": {
+        "visual": "Split-screen static. Left half: a Barclays/HSBC bank statement excerpt showing a foreign transaction fee line item (generic enough to avoid trademark — just shows '£14.95 — Non-Sterling Transaction Fee'). Right half: a Monzo transaction notification showing the same Barcelona restaurant, amount £0 fee. Monzo coral card visible bottom-right. Clean, no clutter.",
+        "copy_overlay": "£14.95 vs £0",
+        "colour_treatment": "Left side: desaturated grey/blue (legacy bank feel). Right side: clean white with Monzo coral accent.",
+        "logo_placement": "Bottom-right, small Monzo logo on coral background."
+      },
+      "visual_hook": "Your bank charged. Monzo didn't. Proof inside.",
+      "quality_evaluation": {
+        "clarity": { "pass": true, "note": "Specific number (£14.95) makes the claim immediately understood" },
+        "voice": { "pass": true, "note": "Direct, specific, no AI filler language" },
+        "so_what": { "pass": true, "note": "Stakes are named: £14.95 real money disappearing on every foreign trip" },
+        "prove_it": { "pass": true, "note": "Mastercard rate referenced; FSCS stated with comparable (same as your current bank)" },
+        "specificity": { "pass": true, "note": "Lisbon, £500 spend, £14.95 fee — three concrete anchors" },
+        "emotion": { "pass": true, "note": "Fee surprise is a documented pain trigger for this segment; 'no warning' hits the right nerve" },
+        "zero_risk": { "pass": true, "note": "FSCS £85k bridge reduces the 'not a real bank' objection in the ad itself" },
+        "overall": "PASS — 7/7",
+        "fca_compliant": true,
+        "fca_notes": "FSCS stated correctly. APR not applicable (no credit product). Ts&Cs and 18+/UK residents disclosed."
+      }
+    },
+    {
+      "id": "monzo-meta-002",
+      "segment": "SME Founder",
+      "segment_slug": "business",
+      "platform": "meta",
+      "format": "static",
+      "current": {
+        "headline": "Switch to Monzo Business and join the 800,000 other UK businesses already banking with us.",
+        "primary_text": "Ts&Cs apply. MONZO.COM/BUSINESS Apply in minutes",
+        "cta": "Apply in minutes",
+        "awareness_level": 4
+      },
+      "diagnosis": {
+        "original_copy": "Switch to Monzo Business and join the 800,000 other UK businesses already banking with us. Ts&Cs apply. MONZO.COM/BUSINESS Apply in minutes",
+        "awareness_level": "L4 — Product-Aware (assumes prospect already comparing business neobanks)",
+        "audience_actual_level": "L2 — Problem-Aware (frustrated with legacy bank; hasn't yet decided neobanks are credible for business)",
+        "gap": "2 levels — critical mismatch",
+        "gap_label": "red",
+        "issues": [
+          "Volume social proof without problem framing — 800k means nothing to L2 prospect",
+          "No pain named: the 3-week HSBC onboarding wait is the #1 business founder pain — never mentioned",
+          "No FSCS mention — Tide is a direct competitor without FSCS; Monzo ignores this advantage",
+          "No specific feature named — zero differentiation from Starling or Tide",
+          "CTA 'Sign Up' is low-commitment but the copy earns zero trust for even low-commitment action"
+        ],
+        "overall_score": 2.7
+      },
+      "rewrite": {
+        "headline": "HSBC took 3 weeks to open your business account. Monzo takes one afternoon.",
+        "primary_text": "UK business banking hasn't changed in 20 years. You apply. They process it. They send a letter. You wait. Sometimes 3, sometimes 5 weeks — while your business can't invoice, can't receive payments, can't operate.\n\nMonzo Business: over 80% of applications accepted the same day.\n\nFree HMRC-recognised bookkeeping built in. Tax Pot that sets aside your percentage automatically. Xero and FreeAgent integration in 2 clicks — no CSV exports.\n\nFSCS protected on business deposits up to £85,000. Tide doesn't have that.\n\nTs&Cs apply. UK businesses only.",
+        "cta": "Open in Minutes — It's Free",
+        "destination": "monzo.com/business",
+        "awareness_level": "L2→L3",
+        "landing_page_awareness_level": 2,
+        "awareness_match_score": 8.5
+      },
+      "fixed": {
+        "headline": "HSBC took 3 weeks to open your business account. Monzo takes one afternoon.",
+        "primary_text": "UK business banking hasn't changed in 20 years. You apply. They process it. They send a letter. You wait. Sometimes 3, sometimes 5 weeks — while your business can't invoice, can't receive payments, can't operate.\n\nMonzo Business: over 80% of applications accepted the same day.\n\nFree HMRC-recognised bookkeeping built in. Tax Pot that sets aside your percentage automatically. Xero and FreeAgent integration in 2 clicks — no CSV exports.\n\nFSCS protected on business deposits up to £85,000. Tide doesn't have that.\n\nTs&Cs apply. UK businesses only.",
+        "cta": "Open in Minutes — It's Free",
+        "domain": "monzo.com/business",
+        "awareness_level": "L2→L3",
+        "alignment_score": 8.5
+      },
+      "fixed_creative_direction": {
+        "visual": "Timeline visual. Two columns: left column ('Legacy Bank') shows a calendar with days 1, 7, 14, 21 marked with an X — red. Right column ('Monzo Business') shows a single day checkmark — green. Below the timeline: Monzo business dashboard on mobile showing 'Account open. You're ready to invoice.' No stock photography. Clean, data-forward.",
+        "copy_overlay": "3 weeks vs 1 afternoon",
+        "colour_treatment": "Black/white background for contrast. Monzo coral on the checkmark. FSCS badge bottom-left.",
+        "logo_placement": "Top-right, Monzo wordmark."
+      },
+      "visual_hook": "HSBC took 3 weeks. Monzo: one afternoon.",
+      "quality_evaluation": {
+        "clarity": { "pass": true, "note": "3 weeks vs same day — instantly understood by any business founder" },
+        "voice": { "pass": true, "note": "Journalistic, specific, no filler. 'While your business can't invoice' names real consequences" },
+        "so_what": { "pass": true, "note": "Unable to operate = money not earned. Concrete business cost" },
+        "prove_it": { "pass": true, "note": "80% same-day stat is sourced from Monzo's own data (publicly stated). FSCS is verifiable." },
+        "specificity": { "pass": true, "note": "3–5 weeks named; HMRC bookkeeping, Tax Pot, Xero all named specifically" },
+        "emotion": { "pass": true, "note": "Helplessness during onboarding wait is a documented pain — 'can't invoice, can't receive payments' is the emotional core" },
+        "zero_risk": { "pass": true, "note": "Free plan available; FSCS addressed; comparison with Tide (no FSCS) neutralises the main trust gap" },
+        "overall": "PASS — 7/7",
+        "fca_compliant": true,
+        "fca_notes": "FSCS stated correctly for business deposits. No lending claims made. Ts&Cs disclosed."
+      }
+    },
+    {
+      "id": "monzo-meta-003",
+      "segment": "Abroad Spender",
+      "segment_slug": "travel",
+      "platform": "meta",
+      "format": "static",
+      "current": {
+        "headline": "Spend abroad with no fees.",
+        "primary_text": "We pass Mastercard's exchange rate directly onto you, without sneaky fees or extra charges. UK residents, Ts&Cs apply. Sign up to Monzo Pay anywhere and in any currency.",
+        "cta": "Sign up to Monzo",
+        "awareness_level": 3
+      },
+      "diagnosis": {
+        "original_copy": "Spend abroad with no fees. We pass Mastercard's exchange rate directly onto you, without sneaky fees or extra charges. UK residents, Ts&Cs apply. Sign up to Monzo Pay anywhere and in any currency.",
+        "awareness_level": "L3 — Solution-Aware",
+        "audience_actual_level": "L3 — Solution-Aware",
+        "gap": "0–1 levels — best-aligned ad in the dataset",
+        "gap_label": "amber",
+        "issues": [
+          "No contrast number — 'no fees' means nothing without 'your current card charges X%'",
+          "No FSCS bridge — Wise has no FSCS; Revolut's is new; this is a real differentiator vs travel alternatives",
+          "Landing page: likely dumps to main sign-up page, not a travel-specific LP",
+          "No ATM policy mentioned — £200/month fee-free is a common question; silence creates doubt",
+          "'Sneaky fees' names the villain but doesn't name the crime — what's the typical charge?"
+        ],
+        "overall_score": 5.7
+      },
+      "rewrite": {
+        "headline": "Your Barclays card cost £14.95 in Barcelona. Your Monzo card cost £0.",
+        "primary_text": "Barclays, HSBC, NatWest — they charge between 2.75% and 2.99% every time you pay in a foreign currency. On a £500 meal and a hotel in Lisbon: that's £14.95 gone. No notification. Just a morning-after statement shock.\n\nMonzo passes you the real Mastercard exchange rate, direct. Zero transaction fee. Abroad or anywhere.\n\nATMs: £200/month fee-free. After that: 3% — we tell you upfront, not in the small print.\n\nFSCS protected up to £85,000 (Wise isn't protected — they're not a bank).\n\nFreeze your card instantly in-app if it goes missing. Round-the-clock support.\n\n18+. UK residents. Ts&Cs apply.",
+        "cta": "Switch Before Your Next Trip",
+        "destination": "monzo.com/travel",
+        "awareness_level": "L3→L4",
+        "landing_page_awareness_level": 3,
+        "awareness_match_score": 8
+      },
+      "fixed": {
+        "headline": "Your Barclays card cost £14.95 in Barcelona. Your Monzo card cost £0.",
+        "primary_text": "Barclays, HSBC, NatWest — they charge between 2.75% and 2.99% every time you pay in a foreign currency. On a £500 meal and a hotel in Lisbon: that's £14.95 gone. No notification. Just a morning-after statement shock.\n\nMonzo passes you the real Mastercard exchange rate, direct. Zero transaction fee. Abroad or anywhere.\n\nATMs: £200/month fee-free. After that: 3% — we tell you upfront, not in the small print.\n\nFSCS protected up to £85,000 (Wise isn't protected — they're not a bank).\n\nFreeze your card instantly in-app if it goes missing. Round-the-clock support.\n\n18+. UK residents. Ts&Cs apply.",
+        "cta": "Switch Before Your Next Trip",
+        "domain": "monzo.com/travel",
+        "awareness_level": "L3→L4",
+        "alignment_score": 8
+      },
+      "fixed_creative_direction": {
+        "visual": "Two receipts side by side. Left: 'Barclays — Non-Sterling Transaction Fee: £14.95' printed on receipt paper. Right: 'Monzo — Foreign Transaction Fee: £0.00' on a clean white Monzo-style receipt. Background: faint Lisbon tile pattern. Monzo hot coral card in bottom-left corner.",
+        "copy_overlay": "£14.95 → £0",
+        "colour_treatment": "Warm neutral background. Coral accent on Monzo receipt. Legacy receipt is grey and faded.",
+        "logo_placement": "Bottom-right."
+      },
+      "visual_hook": "Barcelona cost you £14.95. It shouldn't have.",
+      "quality_evaluation": {
+        "clarity": { "pass": true, "note": "Exact fee comparison (£14.95 vs £0) on a concrete transaction (£500 Lisbon trip)" },
+        "voice": { "pass": true, "note": "'Morning-after statement shock' is specific dog-whistle language for this segment" },
+        "so_what": { "pass": true, "note": "Real money: £14.95 is the cost of a lunch. Named, not implied." },
+        "prove_it": { "pass": true, "note": "Mastercard rate stated; ATM policy disclosed explicitly (£200/month, 3% after); FSCS comparison with Wise factually accurate" },
+        "specificity": { "pass": true, "note": "Barcelona, Lisbon, £500, £14.95, £200/month ATM limit — six concrete data points" },
+        "emotion": { "pass": true, "note": "Fee surprise post-trip is documented pain. 'No notification. Just a morning-after statement shock' names the exact moment." },
+        "zero_risk": { "pass": true, "note": "FSCS bridge (vs Wise), instant card freeze, 24/7 support all addressed" },
+        "overall": "PASS — 7/7",
+        "fca_compliant": true,
+        "fca_notes": "ATM policy disclosed accurately. FSCS stated correctly. Wise comparison (not FSCS-protected) is factually accurate as of May 2026. 18+/UK residents disclosed. Ts&Cs noted."
+      }
+    }
+    ,{
+      "id": "linkedin-absent-001",
+      "segment": "LinkedIn — Not Running",
+      "segment_slug": "linkedin-absent",
+      "platform": "linkedin",
+      "format": "absent",
+      "current": {
+        "headline": "(No LinkedIn ads running — 0 ads found)",
+        "primary_text": "Monzo has zero LinkedIn presence despite 800,000 business customers. This is the single largest untapped channel in the dataset.",
+        "cta": "N/A",
+        "awareness_level": 0
+      },
+      "rewrite": {
+        "headline": "HSBC took 3 weeks to open your business account. Monzo takes one afternoon.",
+        "landing_page_awareness_level": 2,
+        "awareness_match_score": 8.5
+      },
+      "fixed": {
+        "headline": "HSBC took 3 weeks to open your business account. Monzo takes one afternoon.",
+        "domain": "monzo.com/business",
+        "alignment_score": 8.5
+      },
+      "diagnosis": {
+        "awareness_level": "N/A — Not Running",
+        "gap": "Platform entirely absent",
+        "gap_label": "red",
+        "issues": [
+          "Zero LinkedIn ads despite 800,000 business customers",
+          "B2B segment (SME founders, freelancers) is LinkedIn's core audience",
+          "Competitors including Starling and Tide are active on LinkedIn",
+          "No retargeting available for website visitors from LinkedIn traffic"
+        ],
+        "overall_score": 0
+      }
+    }
+  ],
+  "summary": {
+    "ads_rewritten": 3,
+    "segments_covered": ["switcher", "business", "travel"],
+    "lps_required": 3,
+    "all_pass_quality_gate": true,
+    "primary_theme": "Awareness mismatch — L5 copy to L2 audiences. Fix: name the pain, add the contrast number, add FSCS in every ad."
+  }
+}

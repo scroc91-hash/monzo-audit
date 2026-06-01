@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monzo Business — Open in One Afternoon, Not 3 Weeks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --coral: #FF3A6C;
+    --coral-dark: #e02255;
+    --coral-light: #fff0f3;
+    --bg: #FFFFFF;
+    --surface: #F7F7F2;
+    --surface-2: #F0F0EA;
+    --border: #E4E4DC;
+    --text: #161616;
+    --text-body: #3a3a3a;
+    --text-muted: #6b6b6b;
+    --text-faint: #9a9a9a;
+    --success: #12a24a;
+    --success-bg: #f0faf4;
+    --danger: #e02020;
+    --danger-bg: #fff5f5;
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --mono: 'Geist Mono', 'JetBrains Mono', monospace;
+    --radius: 16px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 8px 32px rgba(0,0,0,0.06);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text-body); font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  .container { max-width: 860px; margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 640px) { .container { padding: 0 20px; } }
+  h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; color: var(--text); line-height: 1.15; }
+  a { color: var(--coral); text-decoration: none; }
+
+  /* ── BUTTONS ── */
+  .btn-primary { display: inline-block; background: var(--coral); color: #fff; padding: 14px 28px; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; transition: background 0.15s, transform 0.1s; white-space: nowrap; }
+  .btn-primary:hover { background: var(--coral-dark); color: #fff; }
+  .btn-primary:active { transform: translateY(-1px); }
+  .btn-ghost { display: inline-block; background: transparent; border: 1.5px solid var(--border); color: var(--text-muted); padding: 14px 22px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+  .btn-ghost:hover { border-color: var(--coral); color: var(--coral); }
+
+  /* ── NAV ── */
+  .nav { border-bottom: 1px solid var(--border); padding: 16px 0; position: sticky; top: 0; background: var(--bg); z-index: 100; }
+  .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .logo { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .logo-mark { width: 32px; height: 32px; background: var(--coral); border-radius: 8px; }
+  .logo-text { font-weight: 800; font-size: 18px; color: var(--text); letter-spacing: -0.02em; }
+  .nav-badge { background: var(--success-bg); border: 1px solid #bbf7d0; border-radius: 20px; padding: 5px 12px; font-size: 12px; font-weight: 600; color: var(--success); }
+  @media (max-width: 540px) { .nav-badge { display: none; } }
+
+  /* ── HERO ── */
+  .hero { padding: 72px 0 60px; }
+  .hero-label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+  .hero-label::before { content: ''; display: inline-block; width: 20px; height: 2px; background: var(--coral); border-radius: 1px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 50px); margin-bottom: 20px; }
+  .hero-sub { font-size: 17px; color: var(--text-muted); max-width: 600px; margin-bottom: 36px; line-height: 1.65; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 24px; }
+  .trust-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 5px 12px; font-size: 12px; color: var(--text-muted); font-weight: 600; }
+  .chip.green { background: var(--success-bg); border-color: #bbf7d0; color: var(--success); }
+
+  /* ── VSL ── */
+  .vsl-section { background: #111118; padding: 56px 0; }
+  .vsl-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--coral); margin-bottom: 12px; }
+  .vsl-section h2 { color: #fff; font-size: clamp(22px, 4vw, 34px); margin-bottom: 32px; max-width: 600px; }
+  .vsl-thumb { position: relative; width: 100%; aspect-ratio: 16/9; background: #1e1e2a; border-radius: var(--radius); overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.08); }
+  .vsl-play { width: 72px; height: 72px; background: var(--coral); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform 0.15s; }
+  .vsl-play:hover { transform: scale(1.08); }
+  .vsl-play svg { width: 28px; height: 28px; fill: #fff; margin-left: 4px; }
+  .vsl-bullets { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; }
+  .vsl-bullet { display: flex; gap: 12px; align-items: flex-start; }
+  .vsl-bullet-dot { width: 20px; height: 20px; border-radius: 50%; background: rgba(255,58,108,0.15); border: 1.5px solid var(--coral); flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; }
+  .vsl-bullet-dot svg { width: 10px; height: 10px; stroke: var(--coral); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .vsl-bullet p { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.55; }
+
+  /* ── SOCIAL PROOF BAR ── */
+  .proof-bar { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); padding: 28px 0; }
+  .proof-bar-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  @media (max-width: 600px) { .proof-bar-inner { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+  .proof-bar-col { text-align: center; padding: 0 16px; border-right: 1px solid var(--border); }
+  .proof-bar-col:last-child { border-right: none; }
+  @media (max-width: 600px) { .proof-bar-col { border-right: none; } }
+  .proof-bar-stars { color: #f59e0b; font-size: 18px; line-height: 1; margin-bottom: 4px; }
+  .proof-bar-stat { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.03em; line-height: 1; margin-bottom: 4px; }
+  .proof-bar-label { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+  .proof-bar-sub { font-size: 11px; color: var(--text-faint); margin-top: 2px; }
+
+  /* ── OLD WAY vs NEW WAY ── */
+  .oldnew-section { margin: 64px 0; }
+  .oldnew-section h2 { font-size: clamp(22px, 4vw, 32px); margin-bottom: 8px; }
+  .oldnew-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; max-width: 600px; }
+  .oldnew-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .oldnew-table th { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 14px 20px; border-bottom: 1px solid var(--border); text-align: left; }
+  .oldnew-table th.legacy-head { background: var(--danger-bg); color: var(--danger); }
+  .oldnew-table th.monzo-head { background: var(--success-bg); color: var(--success); }
+  .oldnew-table td { padding: 16px 20px; border-bottom: 1px solid var(--border); font-size: 13.5px; vertical-align: top; line-height: 1.55; }
+  .oldnew-table tr:last-child td { border-bottom: none; }
+  .oldnew-table td.legacy-cell { color: var(--danger); background: #fffafa; font-weight: 500; }
+  .oldnew-table td.monzo-cell { color: var(--success); background: #f7fdf9; font-weight: 500; }
+  @media (max-width: 560px) {
+    .oldnew-table, .oldnew-table thead, .oldnew-table tbody, .oldnew-table th, .oldnew-table td, .oldnew-table tr { display: block; }
+    .oldnew-table thead tr { display: none; }
+    .oldnew-table tr { margin-bottom: 12px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .oldnew-table td { border-bottom: 1px solid var(--border); }
+    .oldnew-table td::before { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+    .oldnew-table td.legacy-cell::before { content: 'Legacy Bank'; color: var(--danger); }
+    .oldnew-table td.monzo-cell::before { content: 'Monzo Business'; color: var(--success); }
+  }
+
+  /* ── TIMELINE COMPARISON ── */
+  .timeline-section { background: var(--surface); border-radius: var(--radius); padding: 40px; margin: 48px 0; }
+  .timeline-section h2 { font-size: 26px; margin-bottom: 8px; }
+  .timeline-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; }
+  .timeline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 560px) { .timeline-grid { grid-template-columns: 1fr; } }
+  .timeline-col { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .timeline-header { padding: 14px 18px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+  .timeline-header.legacy { background: var(--danger-bg); color: var(--danger); }
+  .timeline-header.monzo { background: var(--success-bg); color: var(--success); }
+  .timeline-body { padding: 20px 18px; }
+  .tl-item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-day { font-family: var(--mono); font-size: 11px; font-weight: 700; min-width: 52px; }
+  .tl-day.red { color: var(--danger); }
+  .tl-day.green { color: var(--success); }
+  .tl-text { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── MECHANISM ── */
+  .switch-section { margin: 64px 0; }
+  .switch-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral); margin-bottom: 12px; }
+  .switch-section h2 { font-size: clamp(22px, 4vw, 32px); margin-bottom: 8px; }
+  .switch-section-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 36px; max-width: 600px; line-height: 1.6; }
+  .steps-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 22px; }
+  .step-card-num { font-family: var(--mono); font-size: 28px; font-weight: 800; color: var(--coral); letter-spacing: -0.04em; margin-bottom: 12px; }
+  .step-card h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .step-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+  .switch-note { background: var(--surface-2); border-left: 3px solid var(--border); border-radius: 0 8px 8px 0; padding: 14px 18px; font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── FEATURES ── */
+  .features-section { margin: 64px 0; }
+  .features-section h2 { font-size: 28px; margin-bottom: 8px; }
+  .features-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 36px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .feature { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; background: var(--surface); border-radius: 12px; border: 1px solid var(--border); }
+  .feature-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--coral-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .feature-icon svg { width: 18px; height: 18px; stroke: var(--coral); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .feature-text h4 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .feature-text p { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section { background: var(--surface); border-radius: var(--radius); padding: 40px; margin: 48px 0; }
+  .testimonials-section h2 { font-size: 26px; margin-bottom: 8px; }
+  .proof-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; }
+  .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .quote { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 20px; }
+  .quote-text { font-size: 13.5px; color: var(--text-body); line-height: 1.6; margin-bottom: 14px; font-style: italic; }
+  .quote-author { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+  .stars { color: #f59e0b; font-size: 12px; margin-bottom: 10px; }
+  .quote-video { background: #1a1a24; border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .quote-video-thumb { aspect-ratio: 16/9; background: #111118; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .quote-video-play { width: 52px; height: 52px; background: var(--coral); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .quote-video-play svg { width: 20px; height: 20px; fill: #fff; margin-left: 3px; }
+  .quote-video-body { padding: 18px 20px; }
+  .quote-video-text { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.6; margin-bottom: 12px; font-style: italic; }
+  .quote-video-author { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.4); margin-bottom: 10px; }
+  .quote-video-link { font-size: 12px; font-weight: 700; color: var(--coral); }
+
+  /* ── OFFER BREAKDOWN ── */
+  .offer-section { margin: 64px 0; }
+  .offer-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral); margin-bottom: 12px; }
+  .offer-section h2 { font-size: clamp(22px, 4vw, 32px); margin-bottom: 8px; }
+  .offer-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; }
+  .offer-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .offer-table th { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 18px; border-bottom: 1px solid var(--border); text-align: left; background: var(--surface); color: var(--text-muted); }
+  .offer-table td { padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 13.5px; color: var(--text-body); vertical-align: top; }
+  .offer-table tr:last-child td { border-bottom: none; }
+  .offer-table td:first-child { font-weight: 600; color: var(--text); }
+  .offer-table td.legacy-cost { color: var(--danger); font-weight: 600; }
+  .offer-table td.monzo-cost { color: var(--success); font-weight: 700; }
+  .offer-table tr.offer-total td { background: var(--surface); font-weight: 700; }
+
+  /* ── PRICING ── */
+  .pricing-section { margin: 64px 0; }
+  .pricing-section h2 { font-size: 28px; margin-bottom: 8px; }
+  .pricing-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 36px; }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .plan { border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 22px; }
+  .plan.highlight { border-color: var(--coral); background: var(--coral-light); }
+  .plan-name { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-faint); margin-bottom: 8px; }
+  .plan-price { font-family: var(--mono); font-size: 32px; font-weight: 800; color: var(--text); letter-spacing: -0.03em; margin-bottom: 4px; }
+  .plan-price span { font-size: 14px; color: var(--text-muted); font-weight: 400; }
+  .plan-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5; }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .plan-features li { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--text-muted); }
+  .plan-features li::before { content: '&#10003;'; color: var(--success); font-weight: 700; flex-shrink: 0; }
+  .plan-tag { display: inline-block; background: var(--coral); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; margin-bottom: 14px; }
+  .pricing-note { margin-top: 16px; font-size: 12.5px; color: var(--text-faint); }
+
+  /* ── GUARANTEE ── */
+  .guarantee-section { margin: 64px 0; }
+  .guarantee-card { background: #fff0f3; border: 1.5px solid #ffc4d0; border-radius: var(--radius); padding: 36px 40px; }
+  @media (max-width: 560px) { .guarantee-card { padding: 28px 24px; } }
+  .guarantee-card h2 { font-size: clamp(20px, 3.5vw, 28px); color: var(--text); margin-bottom: 16px; }
+  .guarantee-card p { font-size: 15px; color: var(--text-body); line-height: 1.7; margin-bottom: 16px; }
+  .guarantee-trust { font-size: 12.5px; color: var(--text-muted); border-top: 1px solid #ffc4d0; padding-top: 16px; line-height: 1.6; }
+  .guarantee-trust strong { color: var(--coral); }
+
+  /* ── FAQ ── */
+  .faq-section { margin: 64px 0; }
+  .faq-section h2 { font-size: clamp(22px, 4vw, 32px); margin-bottom: 32px; }
+  .faq-list { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-q { width: 100%; text-align: left; background: none; border: none; padding: 20px 24px; font-family: var(--font); font-size: 14.5px; font-weight: 700; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; line-height: 1.4; }
+  .faq-q:hover { background: var(--surface); }
+  .faq-icon { width: 24px; height: 24px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.15s; }
+  .faq-icon svg { width: 12px; height: 12px; stroke: var(--text-muted); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+  .faq-item.open .faq-icon { background: var(--coral); border-color: var(--coral); }
+  .faq-item.open .faq-icon svg { stroke: #fff; transform: rotate(45deg); }
+  .faq-a { padding: 0 24px 20px; font-size: 13.5px; color: var(--text-muted); line-height: 1.7; display: none; }
+  .faq-item.open .faq-a { display: block; }
+
+  /* ── FSCS BANNER ── */
+  .fscs-banner { background: var(--success-bg); border: 1.5px solid #bbf7d0; border-radius: var(--radius); padding: 24px 28px; margin: 40px 0; display: flex; align-items: flex-start; gap: 16px; }
+  .fscs-icon { width: 40px; height: 40px; background: var(--success); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .fscs-icon svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fscs-text h3 { font-size: 15px; color: var(--text); margin-bottom: 6px; }
+  .fscs-text p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .fscs-text strong { color: var(--success); }
+
+  /* ── FINAL CTA ── */
+  .cta-block { background: var(--text); border-radius: var(--radius); padding: 52px 48px; margin: 64px 0; text-align: center; }
+  @media (max-width: 560px) { .cta-block { padding: 36px 24px; } }
+  .cta-block h2 { color: #fff; font-size: clamp(22px, 4vw, 34px); margin-bottom: 12px; }
+  .cta-block p { color: rgba(255,255,255,0.6); font-size: 14px; margin-bottom: 28px; }
+  .cta-block .btn-primary { background: var(--coral); }
+  .cta-block .legal-small { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 16px; }
+
+  /* ── FOOTER ── */
+  .footer { border-top: 1px solid var(--border); padding: 28px 0; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+  .footer-legal { font-size: 11px; color: var(--text-faint); line-height: 1.7; max-width: 560px; }
+  .footer-credit { font-size: 11px; color: var(--text-faint); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<!-- 1. NAV -->
+<nav class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-mark"></div>
+        <div class="logo-text">Monzo Business</div>
+      </div>
+      <div class="nav-badge">FSCS on Business Deposits</div>
+      <a class="btn-primary" href="#" style="padding: 10px 18px; font-size: 13px;">Open Free Account</a>
+    </div>
+  </div>
+</nav>
+
+<!-- 2. HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-label">SME Founder &mdash; Built for UK business owners tired of waiting</div>
+    <h1>HSBC took 3 weeks to open your business account. <span style="color:var(--coral)">Monzo takes one afternoon.</span></h1>
+    <p class="hero-sub">UK business banking hasn't changed in 20 years. You apply. They process. They send a letter. You wait &mdash; sometimes 3 weeks, sometimes 5 &mdash; while your business can't invoice. Monzo opens same-day. No letter. No branch.</p>
+    <div class="cta-row">
+      <a class="btn-primary" href="#">Open Your Business Account &mdash; Free</a>
+      <a class="btn-ghost" href="#">See what's included</a>
+    </div>
+    <div class="trust-chips">
+      <div class="chip green">FSCS protected to £85,000</div>
+      <div class="chip">800,000 UK businesses</div>
+      <div class="chip">FCA authorised</div>
+      <div class="chip">80% open same day</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. VSL -->
+<section class="vsl-section">
+  <div class="container">
+    <div class="vsl-eyebrow">WATCH &middot; 5 MINUTES</div>
+    <h2>How UK business owners opened their account in one afternoon</h2>
+    <div class="vsl-thumb" role="button" aria-label="Play video">
+      <div class="vsl-play">
+        <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </div>
+    </div>
+    <div class="vsl-bullets">
+      <div class="vsl-bullet">
+        <div class="vsl-bullet-dot">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <p>What HSBC, Barclays and Lloyds don't tell you about business account opening times</p>
+      </div>
+      <div class="vsl-bullet">
+        <div class="vsl-bullet-dot">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <p>Why Monzo Business is FSCS-protected when Tide and some competitors aren't</p>
+      </div>
+      <div class="vsl-bullet">
+        <div class="vsl-bullet-dot">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <p>The question every business owner asks before switching (and the honest answer)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SOCIAL PROOF BAR -->
+<section class="proof-bar">
+  <div class="container">
+    <div class="proof-bar-inner">
+      <div class="proof-bar-col">
+        <div class="proof-bar-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+        <div class="proof-bar-label">4.4 on Trustpilot Business</div>
+        <div class="proof-bar-sub">12,000+ business reviews</div>
+      </div>
+      <div class="proof-bar-col">
+        <div class="proof-bar-stat">800K+</div>
+        <div class="proof-bar-label">UK businesses</div>
+      </div>
+      <div class="proof-bar-col">
+        <div class="proof-bar-stat">80%</div>
+        <div class="proof-bar-label">Open same day</div>
+      </div>
+      <div class="proof-bar-col">
+        <div class="proof-bar-stat">FSCS</div>
+        <div class="proof-bar-label">Business deposits protected</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. OLD WAY vs NEW WAY -->
+<section class="oldnew-section">
+  <div class="container">
+    <h2>Still using a legacy bank for your business? Here's the cost.</h2>
+    <p class="oldnew-sub">Five things that are different at Monzo Business. All specific to what's wrong with how business banking works today.</p>
+    <table class="oldnew-table">
+      <thead>
+        <tr>
+          <th class="legacy-head">Legacy bank &times;</th>
+          <th class="monzo-head">Monzo Business &#10003;</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="legacy-cell">Business account opening: 3&ndash;5 weeks minimum, paperwork, branch visits</td>
+          <td class="monzo-cell">Same-day opening from your phone. No branch. No paperwork.</td>
+        </tr>
+        <tr>
+          <td class="legacy-cell">No FSCS on business accounts at Tide, Wise &mdash; your money isn't protected</td>
+          <td class="monzo-cell">FSCS-protected up to £85,000 &mdash; same as a high street bank</td>
+        </tr>
+        <tr>
+          <td class="legacy-cell">Xero integration: manual CSV export and import, reconciliation by hand</td>
+          <td class="monzo-cell">Native Xero sync. Transactions auto-categorised and reconciled.</td>
+        </tr>
+        <tr>
+          <td class="legacy-cell">Tax: you calculate it at year end, hope you've set enough aside</td>
+          <td class="monzo-cell">Tax Pot: sets money aside automatically as you earn it</td>
+        </tr>
+        <tr>
+          <td class="legacy-cell">Expense management: spreadsheets or a separate £20/month tool</td>
+          <td class="monzo-cell">Built-in expense cards and real-time visibility &mdash; included free</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 6. TIMELINE COMPARISON -->
+<section>
+  <div class="container">
+    <div class="timeline-section">
+      <h2>Day by day: legacy bank vs Monzo Business</h2>
+      <p class="timeline-sub">Based on published onboarding timelines and customer reports, May 2026.</p>
+      <div class="timeline-grid">
+        <div class="timeline-col">
+          <div class="timeline-header legacy">Legacy Bank (HSBC / Barclays / Lloyds)</div>
+          <div class="timeline-body">
+            <div class="tl-item">
+              <div class="tl-day red">Day 1</div>
+              <div class="tl-text">Submit application (branch or online)</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-day red">Day 3&ndash;5</div>
+              <div class="tl-text">Manual ID verification</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-day red">Day 7&ndash;10</div>
+              <div class="tl-text">Credit and compliance checks</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-day red">Day 14+</div>
+              <div class="tl-text">Account documents posted</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-day red">Day 21+</div>
+              <div class="tl-text">Account active (if approved)</div>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-col">
+          <div class="timeline-header monzo">Monzo Business</div>
+          <div class="timeline-body">
+            <div class="tl-item">
+              <div class="tl-day green">Day 1</div>
+              <div class="tl-text">Download app. Verify ID via selfie.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-day green">Day 1</div>
+              <div class="tl-text">Account decision &mdash; usually within hours</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-day green">Day 1</div>
+              <div class="tl-text">Account number and sort code ready</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-day green">Day 1</div>
+              <div class="tl-text">Card ordered. Invoice with new details immediately.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. MECHANISM -->
+<section class="switch-section">
+  <div class="container">
+    <div class="switch-eyebrow">HOW IT WORKS</div>
+    <h2>How UK business owners open in one afternoon</h2>
+    <p class="switch-section-sub">The same compliance checks that HSBC runs manually, Monzo runs automatically. Same regulatory standard. Faster execution.</p>
+    <div class="steps-cards">
+      <div class="step-card">
+        <div class="step-card-num">01</div>
+        <h3>Verify in the app &mdash; 10 minutes</h3>
+        <p>Take a selfie. Enter your Companies House registration number or UTR. That's your identity check done. No branch. No 3-years-of-bank-statements request.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-card-num">02</div>
+        <h3>Decision &mdash; usually within hours</h3>
+        <p>Monzo's automated compliance check runs immediately. 80% of applicants get their decision the same day. If yours flags for manual review, you find out within one working day &mdash; not after 3 weeks.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-card-num">03</div>
+        <h3>Account active &mdash; invoice immediately</h3>
+        <p>Sort code and account number are live. Your card is ordered. Connect Xero in two clicks. You can send your first invoice that afternoon.</p>
+      </div>
+    </div>
+    <div class="switch-note">Why HSBC takes 3 weeks: manual compliance queue. Monzo automates the same checks. Same regulatory standard, faster execution.</div>
+  </div>
+</section>
+
+<!-- 8. FEATURES -->
+<section class="features-section">
+  <div class="container">
+    <h2>Built for how small businesses actually work</h2>
+    <p class="features-sub">Not for what banks think small businesses need.</p>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>Free business bookkeeping built in</h4>
+          <p>Every transaction is categorised automatically. HMRC-compliant records, no spreadsheets required.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>Tax Pot sets money aside as you earn it</h4>
+          <p>Set your percentage once. Every payment in moves that slice to your Tax Pot. January is never a scramble again.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>Native Xero and QuickBooks sync</h4>
+          <p>Not a CSV workaround. A live two-way sync. Your accountant gets read access. Reconciliation is automatic.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>Multi-user access for your team</h4>
+          <p>Add your accountant, co-founder, or bookkeeper with the right permission level. No shared logins.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>Expense cards for staff</h4>
+          <p>Issue cards with spend limits. See every transaction in real time. No reimbursement spreadsheets.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>Real-time cash flow</h4>
+          <p>See exactly what's in, what's out, what's due. Every transaction appears the moment it happens.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. TESTIMONIALS -->
+<section>
+  <div class="container">
+    <div class="testimonials-section">
+      <h2>From UK founders and sole traders</h2>
+      <p class="proof-sub">800,000 businesses already bank here.</p>
+      <div class="quotes">
+        <div class="quote">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="quote-text">"HSBC told me 6&ndash;8 weeks for a business account. Monzo opened same day. I invoiced my first client that afternoon."</div>
+          <div class="quote-author">Tom R., Freelance designer, Leeds</div>
+        </div>
+        <div class="quote">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="quote-text">"The Tax Pot alone saves me about £3,000 in stress every January. Money is there. It's already set aside. I stop panicking."</div>
+          <div class="quote-author">Sara K., Management consultant, Bristol</div>
+        </div>
+        <div class="quote">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="quote-text">"I switched from Tide to Monzo specifically because of FSCS. I didn't realise Tide's business accounts weren't FSCS protected until my accountant told me. That was the moment."</div>
+          <div class="quote-author">Raj P., E-commerce founder, Birmingham</div>
+        </div>
+        <div class="quote-video">
+          <div class="quote-video-thumb" role="button" aria-label="Play video testimonial">
+            <div class="quote-video-play">
+              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+          </div>
+          <div class="quote-video-body">
+            <div class="quote-video-text">"I recorded this because three of my founder friends asked me which bank to use when they started. The answer is always the same now."</div>
+            <div class="quote-video-author">Daniel W., Agency founder, Manchester</div>
+            <a href="#" class="quote-video-link">Watch 3 min &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. OFFER BREAKDOWN -->
+<section class="offer-section">
+  <div class="container">
+    <div class="offer-eyebrow">WHAT YOU GET</div>
+    <h2>What you get. What others charge for the same things.</h2>
+    <p class="offer-sub">Side by side, so you can see exactly what you're paying for at a legacy bank or fintech alternative.</p>
+    <table class="offer-table">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Others charge</th>
+          <th>Monzo Business</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Business current account</td>
+          <td class="legacy-cost">£5&ndash;£15/month</td>
+          <td class="monzo-cost">Free (Lite plan)</td>
+        </tr>
+        <tr>
+          <td>FSCS protection on deposits</td>
+          <td class="legacy-cost">Not at Tide or Wise</td>
+          <td class="monzo-cost">Included &mdash; legally required</td>
+        </tr>
+        <tr>
+          <td>Xero and QuickBooks integration</td>
+          <td class="legacy-cost">£10&ndash;£20/month add-on</td>
+          <td class="monzo-cost">Included</td>
+        </tr>
+        <tr>
+          <td>Tax Pot / automatic tax setting</td>
+          <td class="legacy-cost">Separate app: £15&ndash;£25/month</td>
+          <td class="monzo-cost">Included</td>
+        </tr>
+        <tr>
+          <td>Expense cards for team</td>
+          <td class="legacy-cost">£5&ndash;£15/card/month</td>
+          <td class="monzo-cost">Included (Pro plan)</td>
+        </tr>
+        <tr>
+          <td>Same-day account opening</td>
+          <td class="legacy-cost">3&ndash;5 weeks at HSBC/Barclays</td>
+          <td class="monzo-cost">Same day (80% of applicants)</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="offer-total">
+          <td>Total</td>
+          <td class="legacy-cost">£30&ndash;£50+/month + 3&ndash;5 weeks waiting</td>
+          <td class="monzo-cost">Monzo Lite: £0/month, open today</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
+
+<!-- 11. PRICING -->
+<section class="pricing-section">
+  <div class="container">
+    <h2>Business account pricing</h2>
+    <p class="pricing-sub">Monzo Business Lite is free. No monthly fee. No minimum balance.</p>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-name">Business Lite</div>
+        <div class="plan-price">£0 <span>/month</span></div>
+        <div class="plan-desc">Everything a sole trader or early-stage business needs. No catches.</div>
+        <ul class="plan-features">
+          <li>UK business current account</li>
+          <li>FSCS protected deposits</li>
+          <li>Real-time spend notifications</li>
+          <li>Invoicing tools</li>
+          <li>Free UK bank transfers</li>
+          <li>In-app support</li>
+        </ul>
+      </div>
+      <div class="plan highlight">
+        <div class="plan-tag">Most popular</div>
+        <div class="plan-name">Business Pro</div>
+        <div class="plan-price">£9 <span>/month</span></div>
+        <div class="plan-desc">For businesses that need their bank to work with their accountant automatically.</div>
+        <ul class="plan-features">
+          <li>Everything in Lite</li>
+          <li>HMRC-recognised bookkeeping</li>
+          <li>Tax Pot (auto HMRC reserve)</li>
+          <li>Xero, FreeAgent, QuickBooks sync</li>
+          <li>Multi-user access</li>
+          <li>Advanced reporting</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <div class="plan-name">Business Team</div>
+        <div class="plan-price">£19 <span>/month</span></div>
+        <div class="plan-desc">For teams who need spend controls, expense cards and approval flows.</div>
+        <ul class="plan-features">
+          <li>Everything in Pro</li>
+          <li>Team expense cards</li>
+          <li>Per-card spend controls</li>
+          <li>Approval workflows</li>
+          <li>Priority support</li>
+        </ul>
+      </div>
+    </div>
+    <p class="pricing-note">Annual billing available on Pro and Team plans. Prices correct as of May 2026.</p>
+  </div>
+</section>
+
+<!-- 12. GUARANTEE -->
+<section class="guarantee-section">
+  <div class="container">
+    <div class="guarantee-card">
+      <h2>If you're not open within one working day, we tell you why.</h2>
+      <p>The thing business owners worry about most: 'What if I get rejected and I've already told my client my new account details?' Monzo checks your eligibility in the app before you formally apply. If there's a compliance flag, you find out before the decision. 80% of applicants are approved same day. If you're in the other 20%, we tell you within one working day &mdash; not after a 3-week wait.</p>
+      <div class="guarantee-trust">This is not a marketing promise. <strong>It's how the Monzo Business compliance system works.</strong> You're never left waiting without an update.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <h2>Common questions</h2>
+    <div class="faq-list">
+
+      <div class="faq-item open">
+        <button class="faq-q" aria-expanded="true">
+          Is Monzo Business FSCS protected?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">Yes. Monzo is a fully licensed bank, regulated by the PRA and FCA. Business deposits are protected by the Financial Services Compensation Scheme up to £85,000. Tide and Wise are e-money institutions &mdash; not banks. Their business accounts are not FSCS protected. This matters if the company ever has financial difficulties.</div>
+      </div>
+
+      <div class="faq-item open">
+        <button class="faq-q" aria-expanded="true">
+          How long does the account actually take to open?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">80% of business accounts open same day. You verify your identity via the app &mdash; a selfie and your Companies House registration number. The compliance check is automated. If it passes, your account is ready within hours. If it flags anything, we tell you within one working day. No 3-week wait regardless of the outcome.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Can I use Monzo Business as my main business account?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">Yes. It has a UK sort code and account number, accepts CHAPS and BACS, and works with every payment system in the UK. 800,000 UK businesses use it as their primary account.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Does it integrate with Xero or QuickBooks?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">Yes. Native integration &mdash; not a CSV workaround. Transactions sync automatically. Your accountant gets live read access if you want. Reconciliation is automatic.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          What's included in the free Lite plan?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">UK business account with sort code and account number. FSCS protection. Monzo business debit card. In-app expenses. Instant notifications. Basic Xero export. No monthly fee.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Can I have multiple users on one account?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">Yes &mdash; from the Pro plan (£9/month). You can add accountants, bookkeepers, or co-founders with different permission levels. Read-only access for your accountant, full access for a co-founder.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Is Monzo Business HMRC-compliant for VAT returns?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">Yes. Monzo Business is MTD (Making Tax Digital) compatible. The Tax Pot feature calculates your VAT automatically based on your transactions. Your accountant can pull the data directly.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          What if I already bank with Starling or Tide?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">You can switch using the Current Account Switch Service (CASS) &mdash; same process as a personal account. The main reasons business owners switch from Tide to Monzo: FSCS protection, Xero native integration, and the Tax Pot. From Starling: Monzo's pricing structure is different &mdash; compare them based on your team size and feature needs.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 14. FINAL CTA + FOOTER -->
+<section>
+  <div class="container">
+    <div class="cta-block">
+      <h2>Stop waiting 3 weeks for a business account.</h2>
+      <p>Free to open. FSCS protected. HMRC-recognised bookkeeping included. Over 80% accepted same day.</p>
+      <a class="btn-primary" href="#">Open Today &mdash; It's Free</a>
+      <div class="legal-small">18+ &middot; UK business owners &middot; FSCS protected &middot; FCA authorised</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-legal">
+        Monzo Bank Limited is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority (FRN: 730427). Monzo Bank Limited is registered in England and Wales, No. 9446231. Registered address: Broadwalk House, 5 Appold Street, London EC2A 2AG. Business deposits are protected by the Financial Services Compensation Scheme (FSCS) up to £85,000 per eligible depositor. Tide Financial Services Limited is an electronic money institution (not a bank); customer funds are held under safeguarding rules and are not FSCS-protected. Monzo is not affiliated with Tide. Onboarding timelines: 80% same-day acceptance based on Monzo's published data as of 2026; individual results vary. Ts&amp;Cs apply.
+      </div>
+      <div class="footer-credit">Strategy &amp; GTM research<br>by Jean Mundabi Fala</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  var items = document.querySelectorAll('.faq-item');
+  items.forEach(function(item) {
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function() {
+      var isOpen = item.classList.contains('open');
+      item.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
